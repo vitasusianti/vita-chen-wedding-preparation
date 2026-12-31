@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vita & Chen — Intimate Wedding Prep (ID & CN)</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            blush: { 50: '#FFF5F7', 100: '#FFE8EE', 200: '#FFD1DE', 300: '#FFB3C6', 400: '#FF8FAB', 500: '#E56B8B', 600: '#C84E6F' },
+            cream: { 50: '#FFFCF9', 100: '#FDF7F0', 200: '#F7ECE1' },
+            rosegold: { 100: '#F6E8E4', 200: '#EAD1C9', 400: '#C49A8E', 500: '#A67A6E' },
+            sage: { 50: '#F3F8F5', 100: '#E1EFE6', 200: '#C2DEC9', 500: '#5D8A6B' },
+            pastelblue: { 50: '#F2F7FC', 100: '#E2EEF9', 500: '#5B8FB9', 600: '#417097' },
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(196, 154, 142, 0.14)',
+            card: '0 4px 20px rgba(229, 107, 139, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #FFFCF9 0%, #FFF5F7 50%, #F7ECE1 100%);
+      color: #4A3B3D;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(234, 209, 201, 0.6);
+      box-shadow: 0 4px 20px rgba(196, 154, 142, 0.1);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #E56B8B 0%, #C49A8E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(229, 107, 139, 0.3);
+    }
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #FFF5F7; }
+    ::-webkit-scrollbar-thumb { background: #EAD1C9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C49A8E; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-rosegold-200/70 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-blush-300 to-rosegold-400 text-white shadow-soft">
+          <i data-lucide="heart" class="h-5 w-5 fill-current"></i>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg font-bold leading-tight text-[#4A3B3D] sm:text-xl">Vita & Chen</h1>
+          <p class="text-[11px] font-medium tracking-wide text-rosegold-500" data-i18n="subtitle">Intimate Wedding Prep • WNI & WN China</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Language Toggle -->
+        <div class="flex items-center rounded-full border border-rosegold-200 bg-cream-50 p-1 shadow-sm">
+          <button id="lang-id-btn" onclick="setLanguage('id')" class="rounded-full px-3 py-1 text-xs font-bold transition bg-blush-500 text-white shadow-sm">
+            🇮🇩 ID
+          </button>
+          <button id="lang-zh-btn" onclick="setLanguage('zh')" class="rounded-full px-3 py-1 text-xs font-bold transition text-[#6B5558] hover:text-blush-600">
+            🇨🇳 中文
+          </button>
+        </div>
+
+        <!-- CNY Rate Editor -->
+        <div class="flex items-center gap-2 rounded-full border border-rosegold-200 bg-cream-50 px-3 py-1.5 text-xs shadow-sm">
+          <span class="font-semibold text-rosegold-500" data-i18n="rateLabel">Kurs 1 CNY = Rp</span>
+          <input id="global-rate-input" type="number" min="100" step="50" value="2700"
+            class="w-20 rounded-md border border-rosegold-200 bg-white px-2 py-0.5 text-right font-semibold text-blush-600 focus:border-blush-400 focus:outline-none" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="mx-auto max-w-7xl overflow-x-auto px-4 pb-3 sm:px-6">
+      <div class="flex w-max items-center gap-2">
+        <button data-tab="dashboard" class="tab-btn tab-active flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm">
+          <i data-lucide="layout-dashboard" class="h-4 w-4"></i> <span data-i18n="tabDashboard">Dashboard</span>
+        </button>
+        <button data-tab="docs" class="tab-btn flex items-center gap-1.5 rounded-full bg-cream-100 px-4 py-2 text-xs font-semibold text-[#6B5558] transition hover:bg-blush-100 sm:text-sm">
+          <i data-lucide="file-check-2" class="h-4 w-4"></i> <span data-i18n="tabDocs">Dokumen & Legalitas</span>
+        </button>
+        <button data-tab="timeline" class="tab-btn flex items-center gap-1.5 rounded-full bg-cream-100 px-4 py-2 text-xs font-semibold text-[#6B5558] transition hover:bg-blush-100 sm:text-sm">
+          <i data-lucide="calendar-heart" class="h-4 w-4"></i> <span data-i18n="tabTimeline">Timeline</span>
+        </button>
+        <button data-tab="budget" class="tab-btn flex items-center gap-1.5 rounded-full bg-cream-100 px-4 py-2 text-xs font-semibold text-[#6B5558] transition hover:bg-blush-100 sm:text-sm">
+          <i data-lucide="wallet" class="h-4 w-4"></i> <span data-i18n="tabBudget">Budget & Tabungan</span>
+        </button>
+        <button data-tab="seserahan" class="tab-btn flex items-center gap-1.5 rounded-full bg-cream-100 px-4 py-2 text-xs font-semibold text-[#6B5558] transition hover:bg-blush-100 sm:text-sm">
+          <i data-lucide="gift" class="h-4 w-4"></i> <span data-i18n="tabSeserahan">Busana & Seserahan</span>
+        </button>
+        <button data-tab="guests" class="tab-btn flex items-center gap-1.5 rounded-full bg-cream-100 px-4 py-2 text-xs font-semibold text-[#6B5558] transition hover:bg-blush-100 sm:text-sm">
+          <i data-lucide="users" class="h-4 w-4"></i> <span data-i18n="tabGuests">Tamu & Rundown</span>
+        </button>
+        <button data-tab="china" class="tab-btn flex items-center gap-1.5 rounded-full bg-cream-100 px-4 py-2 text-xs font-semibold text-[#6B5558] transition hover:bg-blush-100 sm:text-sm">
+          <i data-lucide="plane" class="h-4 w-4"></i> <span data-i18n="tabChina">Logistik & KITAS</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="panel-dashboard" class="tab-panel space-y-6">
+      <div class="glass-card relative overflow-hidden rounded-3xl p-6 sm:p-8">
+        <div class="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-blush-100 px-3 py-1 text-xs font-semibold text-blush-600" data-i18n="heroBadge">
+              ✨ Perjalanan Dua Negara: Indonesia & China
+            </span>
+            <h2 class="font-serif text-3xl font-bold text-[#4A3B3D] sm:text-4xl" data-i18n="heroTitle">
+              Persiapan Pernikahan Vita & Chen
+            </h2>
+            <p class="max-w-xl text-sm text-[#6B5558]" data-i18n="heroDesc">
+              Pusat kendali interaktif untuk dokumen legalitas, anggaran, tabungan bersama, seserahan, daftar tamu 60 pax, dan logistik pernikahan di Indonesia & China.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-2xl border border-blush-200 bg-blush-50/80 p-4 text-center">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-blush-600" data-i18n="cdIdLabel">Intimate Wedding (ID)</p>
+              <p class="mt-1 font-serif text-xl font-bold text-[#4A3B3D]">20 Des 2027</p>
+              <p id="cd-id" class="mt-1 text-xs font-semibold text-rosegold-500">...</p>
+            </div>
+            <div class="rounded-2xl border border-pastelblue-100 bg-pastelblue-50/90 p-4 text-center">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-pastelblue-600" data-i18n="cdCnLabel">Nikah Negara (China)</p>
+              <p class="mt-1 font-serif text-xl font-bold text-[#4A3B3D]">15 Jan 2028</p>
+              <p id="cd-cn" class="mt-1 text-xs font-semibold text-pastelblue-600">...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs font-medium text-[#7D666A]" data-i18n="kpiEstLabel">Total Estimasi Budget</p>
+          <p id="kpi-total-budget" class="mt-2 text-lg font-bold text-[#4A3B3D] sm:text-2xl">Rp73.179.000</p>
+          <p class="mt-1 text-[11px] text-rosegold-400" data-i18n="kpiEstSub">Otomatis sesuai kurs CNY</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs font-medium text-[#7D666A]" data-i18n="kpiRealLabel">Realisasi Budget</p>
+          <p id="kpi-total-realisasi" class="mt-2 text-lg font-bold text-sage-500 sm:text-2xl">Rp0</p>
+          <p id="kpi-sisa-budget" class="mt-1 text-[11px] text-[#7D666A]">Sisa: Rp73.179.000</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs font-medium text-[#7D666A]" data-i18n="kpiSavingLabel">Tabungan Terkumpul</p>
+          <p id="kpi-saving-total" class="mt-2 text-lg font-bold text-blush-600 sm:text-2xl">Rp0</p>
+          <p id="kpi-saving-pct" class="mt-1 text-[11px] text-rosegold-500">0% dari target Rp79,3 Jt</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-xs font-medium text-[#7D666A]" data-i18n="kpiDocsLabel">Progres Dokumen</p>
+          <p id="kpi-docs-progress" class="mt-2 text-lg font-bold text-pastelblue-600 sm:text-2xl">2 / 28</p>
+          <p id="kpi-docs-pct" class="mt-1 text-[11px] text-pastelblue-500">7% selesai</p>
+        </div>
+      </div>
+
+      <!-- Charts & Summary Grid -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="glass-card rounded-3xl p-6">
+          <h3 class="font-serif text-lg font-bold text-[#4A3B3D]" data-i18n="budgetAllocTitle">Alokasi Budget per Kategori</h3>
+          <div id="dashboard-budget-bars" class="mt-4 space-y-3"></div>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <h3 class="font-serif text-lg font-bold text-[#4A3B3D]" data-i18n="docsPhaseTitle">Progres Dokumen & Legalitas (A–F)</h3>
+          <div id="dashboard-doc-phases" class="mt-4 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DOKUMEN & LEGALITAS ==================== -->
+    <section id="panel-docs" class="tab-panel hidden space-y-6">
+      <div class="glass-card flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-[#4A3B3D]" data-i18n="docsTitle">Checklist Dokumen & Legalitas</h2>
+          <p class="text-xs text-[#7D666A]" data-i18n="docsSub">28 item lengkap dari Pra-Nikah, SKBM, Visa S2 China, hingga KITAS E31A.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAddDocModal()" class="flex items-center gap-1.5 rounded-xl bg-blush-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blush-600">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> <span data-i18n="btnAddDoc">Tambah Dokumen</span>
+          </button>
+          <select id="filter-doc-cat" class="rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs font-medium text-[#4A3B3D] focus:border-blush-400 focus:outline-none">
+            <option value="ALL">Semua Kategori / 全部类别</option>
+            <option value="A. Konsultasi & Pra-Nikah">A. Konsultasi & Pra-Nikah</option>
+            <option value="B. Dokumen WNI">B. Dokumen WNI</option>
+            <option value="C. Dokumen WNA">C. Dokumen WNA</option>
+            <option value="D. Visa S2 China">D. Visa S2 China</option>
+            <option value="E. Nikah Negara China">E. Nikah Negara China</option>
+            <option value="F. Pasca-Nikah & KITAS">F. Pasca-Nikah & KITAS</option>
+          </select>
+          <select id="filter-doc-status" class="rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs font-medium text-[#4A3B3D] focus:border-blush-400 focus:outline-none">
+            <option value="ALL">Semua Status / 全部状态</option>
+            <option value="Belum Mulai">Belum Mulai / 未开始</option>
+            <option value="Proses">Proses / 进行中</option>
+            <option value="Selesai">Selesai / 已完成</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="docs-list-container" class="space-y-3"></div>
+
+      <!-- Tracker Penerjemah & Apostille -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="font-serif text-xl font-bold text-[#4A3B3D]" data-i18n="trackerTitle">Tracker Penerjemah Tersumpah & Apostille</h3>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[600px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-rosegold-200 text-rosegold-500">
+                <th class="pb-3 font-semibold" data-i18n="thDocName">Nama Dokumen</th>
+                <th class="pb-3 font-semibold" data-i18n="thTargetLang">Bahasa Tujuan</th>
+                <th class="pb-3 font-semibold" data-i18n="thApostille">Perlu Apostille?</th>
+                <th class="pb-3 font-semibold" data-i18n="thEstDate">Estimasi Jadi</th>
+                <th class="pb-3 font-semibold" data-i18n="thStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody id="apostille-tbody" class="divide-y divide-cream-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TIMELINE ==================== -->
+    <section id="panel-timeline" class="tab-panel hidden space-y-6">
+      <div class="glass-card flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-[#4A3B3D]" data-i18n="timelineTitle">Timeline Persiapan Pernikahan</h2>
+          <p class="mt-1 text-xs text-[#7D666A]" data-i18n="timelineSub">12 milestone dari H-12 Bulan hingga Pasca-Nikah & KITAS. Klik lingkaran untuk menandai selesai.</p>
+        </div>
+        <button onclick="openAddTimelineModal()" class="flex items-center gap-1.5 rounded-xl bg-blush-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blush-600">
+          <i data-lucide="plus" class="h-3.5 w-3.5"></i> <span data-i18n="btnAddTimeline">Tambah Milestone</span>
+        </button>
+      </div>
+      <div id="timeline-container" class="relative ml-3 space-y-4 border-l-2 border-blush-200 pl-6 sm:ml-6 sm:pl-10"></div>
+    </section>
+
+    <!-- ==================== TAB 4: BUDGET & TABUNGAN ==================== -->
+    <section id="panel-budget" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-[#4A3B3D]" data-i18n="budgetTitle">Budget Intimate Wedding & Legalitas</h2>
+            <p class="text-xs text-[#7D666A]" data-i18n="budgetSub">Edit angka realisasi atau status pembayaran langsung di tabel. Perubahan tersimpan otomatis.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openAddBudgetModal()" class="flex items-center gap-1.5 rounded-xl bg-blush-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blush-600">
+              <i data-lucide="plus" class="h-3.5 w-3.5"></i> <span data-i18n="btnAddBudget">Tambah Item</span>
+            </button>
+            <select id="filter-budget-cat" class="rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs font-medium text-[#4A3B3D]">
+              <option value="ALL">Semua Kategori / 全部类别</option>
+              <option value="Pra-Nikah & Legalitas">Pra-Nikah & Legalitas</option>
+              <option value="Visa S2 & China">Visa S2 & China</option>
+              <option value="Acara Intimate Wedding">Acara Intimate Wedding</option>
+              <option value="Baju & Seserahan">Baju & Seserahan</option>
+              <option value="Pasca-Nikah & KITAS">Pasca-Nikah & KITAS</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-3 text-right text-xs font-bold text-sage-500" id="budget-realisasi-summary"></div>
+        <div id="budget-groups-container" class="mt-4 space-y-4"></div>
+      </div>
+
+      <!-- Saving Plan -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="font-serif text-xl font-bold text-[#4A3B3D]" data-i18n="savingTitle">Tracker Tabungan Bersama (13 Bulan)</h3>
+        <p class="mt-1 text-xs text-[#7D666A]" data-i18n="savingSub">Target Rp6.100.000/bulan (Total Rp79.300.000 dari Januari 2027 – Januari 2028).</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-rosegold-200 text-rosegold-500">
+                <th class="px-4 py-3 font-semibold" data-i18n="thMonth">Bulan</th>
+                <th class="px-4 py-3 text-right font-semibold" data-i18n="thTarget">Target</th>
+                <th class="px-4 py-3 text-right font-semibold">Bride (Rp)</th>
+                <th class="px-4 py-3 text-right font-semibold">Groom (CNY)</th>
+                <th class="px-4 py-3 text-right font-semibold" data-i18n="thMonthTotal">Total Bulan Ini</th>
+                <th class="px-4 py-3 text-right font-semibold" data-i18n="thAccum">Akumulasi</th>
+              </tr>
+            </thead>
+            <tbody id="saving-tbody" class="divide-y divide-cream-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BUSANA & SESERAHAN ==================== -->
+    <section id="panel-seserahan" class="tab-panel hidden space-y-6">
+      <div class="glass-card flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-[#4A3B3D]" data-i18n="seserahanTitle">Busana, Seserahan & Angsul-angsul</h2>
+          <p id="seserahan-summary" class="text-xs font-semibold text-blush-600"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAddSeserahanModal()" class="flex items-center gap-1.5 rounded-xl bg-blush-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blush-600">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i> <span data-i18n="btnAddSeserahan">Tambah Item</span>
+          </button>
+          <select id="filter-seserahan-cat" class="rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs font-medium text-[#4A3B3D]">
+            <option value="ALL">Semua Kategori / 全部类别</option>
+            <option value="1. Busana Pengantin (ID & CN)">1. Busana Pengantin (ID & CN)</option>
+            <option value="2. Busana Keluarga & Seragam">2. Busana Keluarga & Seragam</option>
+            <option value="A. Alat Salat">A. Alat Salat</option>
+            <option value="B. Skincare & Bodycare">B. Skincare & Bodycare</option>
+            <option value="C. Makeup Set">C. Makeup Set</option>
+            <option value="D. Parfum & Body Butter">D. Parfum & Body Butter</option>
+            <option value="E. Tas, Dompet & Alas Kaki">E. Tas, Dompet & Alas Kaki</option>
+            <option value="F. Pakaian">F. Pakaian</option>
+            <option value="G. Perhiasan">G. Perhiasan</option>
+            <option value="Angsul-angsul A">Angsul-angsul A</option>
+            <option value="Angsul-angsul B">Angsul-angsul B</option>
+          </select>
+          <select id="filter-seserahan-china" class="rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs font-medium text-[#4A3B3D]">
+            <option value="ALL">Semua / 全部</option>
+            <option value="Ya">Dibawa ke China / 带去中国</option>
+            <option value="Tidak">Di Indonesia / 留在印尼</option>
+          </select>
+        </div>
+      </div>
+      <div id="seserahan-grid" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 6: TAMU & RUNDOWN ==================== -->
+    <section id="panel-guests" class="tab-panel hidden space-y-6">
+      <!-- Daftar Tamu -->
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-[#4A3B3D]" data-i18n="guestsTitle">Daftar Tamu Intimate (60 Pax)</h2>
+            <p id="guest-pax-summary" class="text-xs font-semibold text-blush-600"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="new-guest-name" type="text" placeholder="Nama tamu..." class="rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs focus:border-blush-400 focus:outline-none" />
+            <select id="new-guest-cat" class="rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs">
+              <option value="Keluarga Bride">Keluarga Bride</option>
+              <option value="Keluarga Groom">Keluarga Groom</option>
+              <option value="Teman">Teman</option>
+            </select>
+            <input id="new-guest-pax" type="number" min="1" value="2" class="w-16 rounded-xl border border-rosegold-200 bg-white px-2 py-2 text-center text-xs" />
+            <button onclick="addGuest()" class="rounded-xl bg-blush-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blush-600" data-i18n="btnAdd">+ Tambah</button>
+          </div>
+        </div>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[600px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-rosegold-200 text-rosegold-500">
+                <th class="px-4 py-3 font-semibold" data-i18n="thGuestName">Nama Tamu</th>
+                <th class="px-4 py-3 font-semibold" data-i18n="thCategory">Kategori</th>
+                <th class="px-4 py-3 text-center font-semibold">Pax</th>
+                <th class="px-4 py-3 text-center font-semibold">RSVP</th>
+                <th class="px-4 py-3 text-center font-semibold" data-i18n="thAction">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="guest-tbody" class="divide-y divide-cream-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Rundown Bilingual -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="font-serif text-xl font-bold text-[#4A3B3D]" data-i18n="rundownTitle">Rundown Hari-H Bilingual (Indonesia – 中文)</h3>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[620px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-rosegold-200 text-rosegold-500">
+                <th class="px-4 py-3 font-semibold" data-i18n="thTime">Waktu</th>
+                <th class="px-4 py-3 font-semibold">Bahasa Indonesia</th>
+                <th class="px-4 py-3 font-semibold">中文 (Mandarin)</th>
+                <th class="px-4 py-3 font-semibold" data-i18n="thLocation">Lokasi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-cream-200">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-blush-600">08:00 – 08:30</td>
+                <td class="px-4 py-3 font-medium">Kedatangan & Registrasi Tamu</td>
+                <td class="px-4 py-3 text-pastelblue-600">宾客签到与入座</td>
+                <td class="px-4 py-3 text-[#7D666A]">Area Masuk / 入口处</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-blush-600">08:30 – 09:30</td>
+                <td class="px-4 py-3 font-medium">Prosesi Nikah Agama / Akad</td>
+                <td class="px-4 py-3 text-pastelblue-600">宗教婚礼仪式</td>
+                <td class="px-4 py-3 text-[#7D666A]">Ruang Utama / 主厅</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-blush-600">09:30 – 10:00</td>
+                <td class="px-4 py-3 font-medium">Sesi Foto Keluarga</td>
+                <td class="px-4 py-3 text-pastelblue-600">家庭合影</td>
+                <td class="px-4 py-3 text-[#7D666A]">Area Dekorasi / 合影区</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-blush-600">10:00 – 12:00</td>
+                <td class="px-4 py-3 font-medium">Makan Siang & Ramah Tamah Intimate</td>
+                <td class="px-4 py-3 text-pastelblue-600">午宴与亲友交流</td>
+                <td class="px-4 py-3 text-[#7D666A]">Resto / Taman / 宴会区</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: LOGISTIK CHINA & KITAS ==================== -->
+    <section id="panel-china" class="tab-panel hidden space-y-6">
+      <!-- Packing Checklist -->
+      <div class="glass-card rounded-3xl p-6">
+        <h2 class="font-serif text-2xl font-bold text-[#4A3B3D]" data-i18n="packingTitle">Daftar Barang Bawaan & Map Dokumen Asli</h2>
+        <div id="packing-list" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+      </div>
+
+      <!-- Vendor Contacts -->
+      <div class="glass-card rounded-3xl p-6">
+        <h3 class="font-serif text-xl font-bold text-[#4A3B3D]" data-i18n="vendorTitle">Kontak Vendor & Jasa Legalitas</h3>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[600px] text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-rosegold-200 text-rosegold-500">
+                <th class="px-4 py-3 font-semibold" data-i18n="thCategory">Kategori</th>
+                <th class="px-4 py-3 font-semibold" data-i18n="thEstCost">Estimasi</th>
+                <th class="px-4 py-3 font-semibold" data-i18n="thVendorName">Nama Vendor</th>
+                <th class="px-4 py-3 font-semibold" data-i18n="thContact">Kontak (WA/WeChat)</th>
+              </tr>
+            </thead>
+            <tbody id="vendor-tbody" class="divide-y divide-cream-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Auto-Translate Button -->
+  <button onclick="openTranslateModal()"
+    class="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full bg-gradient-to-r from-blush-500 to-rosegold-500 px-4 py-3 text-xs font-bold text-white shadow-lg transition hover:scale-105 sm:text-sm">
+    <i data-lucide="languages" class="h-4 w-4"></i>
+    <span>Auto-Translate (ID ⇄ 中文)</span>
+  </button>
+
+  <!-- Auto-Translate Modal -->
+  <div id="translate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl border border-rosegold-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="h-5 w-5 text-blush-500"></i>
+          <h3 class="font-serif text-xl font-bold text-[#4A3B3D]">Auto-Translate (ID ⇄ 中文)</h3>
+        </div>
+        <button onclick="closeTranslateModal()" class="rounded-full p-1 text-[#7D666A] hover:bg-cream-100">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <p class="mt-1 text-xs text-[#7D666A]">Ketik Bahasa Indonesia untuk diterjemahkan ke Mandarin (中文), atau sebaliknya.</p>
+      <textarea id="translate-input" rows="3" placeholder="Contoh: Kami ingin mengurus buku nikah di KUA..."
+        class="mt-4 w-full rounded-2xl border border-rosegold-200 bg-cream-50 p-3 text-sm focus:border-blush-400 focus:outline-none"></textarea>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button onclick="setQuickPhrase('Mohon kirimkan surat undangan Visa S2.')" class="rounded-full bg-blush-50 px-3 py-1 text-[11px] font-medium text-blush-600 hover:bg-blush-100">Undangan Visa S2</button>
+        <button onclick="setQuickPhrase('Selamat datang di acara pernikahan Vita & Chen.')" class="rounded-full bg-pastelblue-50 px-3 py-1 text-[11px] font-medium text-pastelblue-600 hover:bg-pastelblue-100">Sambutan Tamu</button>
+        <button onclick="setQuickPhrase('结婚证需要办理海牙认证吗？')" class="rounded-full bg-sage-50 px-3 py-1 text-[11px] font-medium text-sage-500 hover:bg-sage-100">Tanya Apostille</button>
+      </div>
+      <div class="mt-4 flex justify-end">
+        <button id="btn-do-translate" onclick="runAutoTranslate()" class="flex items-center gap-2 rounded-xl bg-blush-500 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-blush-600">
+          <i data-lucide="sparkles" class="h-4 w-4"></i> Terjemahkan
+        </button>
+      </div>
+      <div id="translate-output-box" class="mt-4 hidden rounded-2xl border border-sage-200 bg-sage-50 p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sage-500">Hasil Terjemahan</span>
+          <button onclick="copyTranslation()" class="flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A3B3D] shadow-sm hover:bg-cream-50">
+            <i data-lucide="copy" class="h-3 w-3"></i> Salin
+          </button>
+        </div>
+        <p id="translate-output" class="mt-2 whitespace-pre-wrap text-sm font-medium text-[#4A3B3D]"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-2xl bg-[#4A3B3D] px-4 py-3 text-xs font-semibold text-white shadow-lg"></div>
+
+  <!-- Generic Add/Edit Modal -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-rosegold-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="edit-modal-title" class="font-serif text-xl font-bold text-[#4A3B3D]">Tambah Item</h3>
+        <button onclick="closeEditModal()" class="rounded-full p-1 text-[#7D666A] hover:bg-cream-100">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div id="edit-modal-body" class="mt-4 space-y-3"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeEditModal()" class="rounded-xl border border-rosegold-200 px-4 py-2 text-xs font-semibold text-[#6B5558] hover:bg-cream-100">Batal</button>
+        <button id="edit-modal-save" class="rounded-xl bg-blush-500 px-5 py-2 text-xs font-bold text-white hover:bg-blush-600">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'vita_chen_wedding_prep_v1';
+    const LANG_KEY = 'vita_chen_wedding_lang';
+    let currentLang = localStorage.getItem(LANG_KEY) || 'id';
+
+    // ==================== UI I18N ====================
+    const I18N = {
+      id: {
+        subtitle: 'Intimate Wedding Prep • WNI & WN China',
+        rateLabel: 'Kurs 1 CNY = Rp',
+        tabDashboard: 'Dashboard', tabDocs: 'Dokumen & Legalitas', tabTimeline: 'Timeline',
+        tabBudget: 'Budget & Tabungan', tabSeserahan: 'Busana & Seserahan',
+        tabGuests: 'Tamu & Rundown', tabChina: 'Logistik & KITAS',
+        heroBadge: '✨ Perjalanan Dua Negara: Indonesia & China',
+        heroTitle: 'Persiapan Pernikahan Vita & Chen',
+        heroDesc: 'Pusat kendali interaktif untuk dokumen legalitas, anggaran, tabungan bersama, seserahan, daftar tamu 60 pax, dan logistik pernikahan di Indonesia & China.',
+        cdIdLabel: 'Intimate Wedding (ID)', cdCnLabel: 'Nikah Negara (China)',
+        kpiEstLabel: 'Total Estimasi Budget', kpiEstSub: 'Otomatis sesuai kurs CNY',
+        kpiRealLabel: 'Realisasi Budget', kpiSavingLabel: 'Tabungan Terkumpul',
+        kpiDocsLabel: 'Progres Dokumen', budgetAllocTitle: 'Alokasi Budget per Kategori',
+        docsPhaseTitle: 'Progres Dokumen & Legalitas (A–F)',
+        docsTitle: 'Checklist Dokumen & Legalitas',
+        docsSub: '28 item lengkap dari Pra-Nikah, SKBM, Visa S2 China, hingga KITAS E31A.',
+        trackerTitle: 'Tracker Penerjemah Tersumpah & Apostille',
+        thDocName: 'Nama Dokumen', thTargetLang: 'Bahasa Tujuan', thApostille: 'Perlu Apostille?',
+        thEstDate: 'Estimasi Jadi', thStatus: 'Status',
+        timelineTitle: 'Timeline Persiapan Pernikahan',
+        timelineSub: '12 milestone dari H-12 Bulan hingga Pasca-Nikah & KITAS. Klik lingkaran untuk menandai selesai.',
+        budgetTitle: 'Budget Intimate Wedding & Legalitas',
+        budgetSub: 'Edit angka realisasi atau status pembayaran langsung di tabel. Perubahan tersimpan otomatis.',
+        thItem: 'Item', thCategory: 'Kategori', thTotalEst: 'Total Estimasi', thRealisasi: 'Realisasi (Rp)',
+        savingTitle: 'Tracker Tabungan Bersama (13 Bulan)',
+        savingSub: 'Target Rp6.100.000/bulan (Total Rp79.300.000 dari Januari 2027 – Januari 2028).',
+        thMonth: 'Bulan', thTarget: 'Target', thMonthTotal: 'Total Bulan Ini', thAccum: 'Akumulasi',
+        seserahanTitle: 'Busana, Seserahan & Angsul-angsul',
+        guestsTitle: 'Daftar Tamu Intimate (60 Pax)', btnAdd: '+ Tambah',
+        thGuestName: 'Nama Tamu', thAction: 'Aksi',
+        rundownTitle: 'Rundown Hari-H Bilingual (Indonesia – 中文)',
+        thTime: 'Waktu', thLocation: 'Lokasi',
+        packingTitle: 'Daftar Barang Bawaan & Map Dokumen Asli',
+        vendorTitle: 'Kontak Vendor & Jasa Legalitas',
+        thEstCost: 'Estimasi', thVendorName: 'Nama Vendor', thContact: 'Kontak (WA/WeChat)',
+        statusNotStarted: 'Belum Mulai', statusInProgress: 'Proses', statusDone: 'Selesai',
+        statusNoDP: 'Belum DP', statusDP: 'DP', statusPaid: 'Lunas',
+        yes: 'Ya', no: 'Tidak', bought: 'Sudah Dibeli', buy: 'Beli', chinaCarry: 'Ke China:',
+        btnAddDoc: 'Tambah Dokumen', btnAddBudget: 'Tambah Item', btnAddSeserahan: 'Tambah Item', btnAddTimeline: 'Tambah Milestone',
+      },
+      zh: {
+        subtitle: '小型婚礼筹备 • 印尼与中国',
+        rateLabel: '汇率 1 CNY = Rp',
+        tabDashboard: '总览仪表盘', tabDocs: '文件与法律手续', tabTimeline: '筹备时间线',
+        tabBudget: '预算与储蓄', tabSeserahan: '礼服与聘礼',
+        tabGuests: '宾客与流程', tabChina: '中国行程与 KITAS',
+        heroBadge: '✨ 跨国爱情旅程：印尼与中国',
+        heroTitle: 'Vita 与 Chen 婚礼筹备',
+        heroDesc: '一站式互动筹备看板，涵盖法律文件、婚礼预算、共同储蓄、聘礼回礼、60人宾客名单及中印两地行程。',
+        cdIdLabel: '小型婚礼 (印尼)', cdCnLabel: '民政局领证 (中国)',
+        kpiEstLabel: '预估总预算', kpiEstSub: '随人民币汇率自动换算',
+        kpiRealLabel: '已支出金额', kpiSavingLabel: '累计储蓄',
+        kpiDocsLabel: '文件办理进度', budgetAllocTitle: '各类别预算分配',
+        docsPhaseTitle: '文件与法律手续进度 (A–F)',
+        docsTitle: '文件与法律手续清单',
+        docsSub: '共28项，涵盖婚前咨询、SKBM、中国S2签证及印尼 KITAS E31A。',
+        trackerTitle: '宣誓翻译与海牙认证追踪表',
+        thDocName: '文件名称', thTargetLang: '目标语言', thApostille: '需海牙认证？',
+        thEstDate: '预计完成', thStatus: '状态',
+        timelineTitle: '婚礼筹备时间线',
+        timelineSub: '从 H-12 个月至婚后与 KITAS 共12个里程碑，点击圆圈标记完成。',
+        budgetTitle: '小型婚礼与手续预算',
+        budgetSub: '可直接在表格中修改实际支出和付款状态，数据自动保存。',
+        thItem: '项目', thCategory: '类别', thTotalEst: '预估总计', thRealisasi: '实际支出 (Rp)',
+        savingTitle: '共同储蓄计划追踪 (13个月)',
+        savingSub: '每月目标 Rp6.100.000（2027年1月–2028年1月总计 Rp79.300.000）。',
+        thMonth: '月份', thTarget: '目标', thMonthTotal: '本月合计', thAccum: '累计总额',
+        seserahanTitle: '礼服、聘礼与回礼',
+        guestsTitle: '小型婚礼宾客名单 (60人)', btnAdd: '+ 添加',
+        thGuestName: '宾客姓名', thAction: '操作',
+        rundownTitle: '婚礼当天双语流程 (印尼语 – 中文)',
+        thTime: '时间', thLocation: '地点',
+        packingTitle: '行李清单与原件文件夹',
+        vendorTitle: '供应商与法律服务联系方式',
+        thEstCost: '预估费用', thVendorName: '商家名称', thContact: '联系方式 (WA/微信)',
+        statusNotStarted: '未开始', statusInProgress: '进行中', statusDone: '已完成',
+        statusNoDP: '未付定金', statusDP: '已付定金', statusPaid: '已结清',
+        yes: '是', no: '否', bought: '已购买', buy: '购买', chinaCarry: '带去中国:',
+        btnAddDoc: '添加文件', btnAddBudget: '添加项目', btnAddSeserahan: '添加物品', btnAddTimeline: '添加里程碑',
+      }
+    };
+
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.id[key] || key; }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.getElementById('lang-id-btn').className = lang === 'id'
+        ? 'rounded-full px-3 py-1 text-xs font-bold transition bg-blush-500 text-white shadow-sm'
+        : 'rounded-full px-3 py-1 text-xs font-bold transition text-[#6B5558] hover:text-blush-600';
+      document.getElementById('lang-zh-btn').className = lang === 'zh'
+        ? 'rounded-full px-3 py-1 text-xs font-bold transition bg-blush-500 text-white shadow-sm'
+        : 'rounded-full px-3 py-1 text-xs font-bold transition text-[#6B5558] hover:text-blush-600';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      renderAll();
+    }
+
+    // ==================== DEFAULT DATA ====================
+    const DEFAULT_DOCS = [
+      { id: 1, cat: 'A. Konsultasi & Pra-Nikah', name: 'Tanya KUA & Disdukcapil: Syarat SKMI, alur lapor perkawinan LN', pic: 'WNI', est: '1 hari', status: 'Belum Mulai', note: 'Cek sebelum/sesudah daftar di China' },
+      { id: 2, cat: 'A. Konsultasi & Pra-Nikah', name: 'Cek aturan lapor nikah ke SDM kantor (jika lulus ASN/PNS)', pic: 'WNI', est: '1 hari', status: 'Belum Mulai', note: 'Sesuaikan regulasi instansi' },
+      { id: 3, cat: 'A. Konsultasi & Pra-Nikah', name: 'Proses masuk Islam di KUA lokal & ambil SKMI', pic: 'Chen', est: '1–2 hari', status: 'Belum Mulai', note: 'Bawa saksi & dokumen identitas' },
+      { id: 4, cat: 'A. Konsultasi & Pra-Nikah', name: 'Pembuatan Akta Pisah Harta di Notaris sebelum menikah', pic: 'Berdua', est: '3–7 hari', status: 'Belum Mulai', note: 'Agar WNI tetap bebas beli tanah/rumah SHM' },
+      { id: 5, cat: 'B. Dokumen WNI', name: 'Paspor Indonesia (masa berlaku > 6 bulan)', pic: 'WNI', est: '7 hari', status: 'Selesai', note: 'Pastikan halaman masih cukup' },
+      { id: 6, cat: 'B. Dokumen WNI', name: 'Visa S2 China', pic: 'WNI', est: '5–10 hari', status: 'Belum Mulai', note: 'Apply via visaforchina.cn & CVAC' },
+      { id: 7, cat: 'B. Dokumen WNI', name: 'SKBM (Surat Keterangan Belum Menikah) dari KUA', pic: 'WNI', est: '1–3 hari', status: 'Belum Mulai', note: 'Awal alur SKBM' },
+      { id: 8, cat: 'B. Dokumen WNI', name: 'Legalisasi SKBM melalui Kemenag', pic: 'WNI', est: '2–5 hari', status: 'Belum Mulai', note: 'Lanjutan alur SKBM' },
+      { id: 9, cat: 'B. Dokumen WNI', name: 'Terjemahan Tersumpah SKBM ke Bahasa Mandarin', pic: 'WNI', est: '2–4 hari', status: 'Belum Mulai', note: 'Gunakan penerjemah tersumpah' },
+      { id: 10, cat: 'B. Dokumen WNI', name: 'Apostille SKBM di Kemenkumham', pic: 'WNI', est: '3–5 hari', status: 'Belum Mulai', note: 'Cek pelaporan KBRI Beijing bila diminta' },
+      { id: 11, cat: 'B. Dokumen WNI', name: 'Formulir N10', pic: 'WNI', est: '1 hari', status: 'Belum Mulai', note: 'Pendukung dari KUA' },
+      { id: 12, cat: 'B. Dokumen WNI', name: 'Dokumen pendukung (KTP, KK, Akta Kelahiran)', pic: 'WNI', est: '3–5 hari', status: 'Belum Mulai', note: 'Terjemahan/Apostille jika diminta' },
+      { id: 13, cat: 'C. Dokumen WNA', name: 'Paspor China & KTP China (Chinese ID Card)', pic: 'Chen', est: 'Tersedia', status: 'Selesai', note: 'Pastikan masa berlaku aman' },
+      { id: 14, cat: 'C. Dokumen WNA', name: 'Surat keterangan belum menikah / status lajang (China)', pic: 'Chen', est: '3–7 hari', status: 'Belum Mulai', note: 'Siapkan terjemahan jika diminta' },
+      { id: 15, cat: 'C. Dokumen WNA', name: 'SKCK / dokumen catatan kriminal (opsional)', pic: 'Chen', est: '3–7 hari', status: 'Belum Mulai', note: 'Sesuai permintaan instansi' },
+      { id: 16, cat: 'D. Visa S2 China', name: 'Invitation Letter dari Chen (Mandarin/Inggris)', pic: 'Chen', est: '1–2 hari', status: 'Belum Mulai', note: 'Status tunangan, maks 30 hari, scan PDF' },
+      { id: 17, cat: 'D. Visa S2 China', name: 'Fc Paspor/KTP/KK, Rekening Koran 3 bln, Pas foto 33x48 mm', pic: 'WNI', est: '3–5 hari', status: 'Belum Mulai', note: 'Rekening koran cetak & stempel bank' },
+      { id: 18, cat: 'D. Visa S2 China', name: 'Surat pernyataan WNI, Cerita awal pertemuan, Foto bersama', pic: 'Berdua', est: '2–3 hari', status: 'Belum Mulai', note: 'Lampiran pendukung hubungan' },
+      { id: 19, cat: 'D. Visa S2 China', name: 'Dokumen Chen: Fc Paspor/ID, Kontrak Kerja, Rekening Koran', pic: 'Chen', est: '3–5 hari', status: 'Belum Mulai', note: 'Plus bukti jaminan sosial' },
+      { id: 20, cat: 'D. Visa S2 China', name: 'Pengajuan online visaforchina.cn -> CVAC -> Biometrik', pic: 'WNI', est: '5–10 hari', status: 'Belum Mulai', note: 'Pembayaran visa offline di CVAC' },
+      { id: 21, cat: 'E. Nikah Negara China', name: 'Daftar online di Marriage Registration Office (民政局)', pic: 'Berdua', est: '1 hari', status: 'Belum Mulai', note: 'Booking jadwal janji temu' },
+      { id: 22, cat: 'E. Nikah Negara China', name: 'Datang ke Marriage Registration Office & verifikasi', pic: 'Berdua', est: '1 hari', status: 'Belum Mulai', note: 'Bawa seluruh dokumen asli' },
+      { id: 23, cat: 'E. Nikah Negara China', name: 'Terima Buku Nikah China (结婚证)', pic: 'Berdua', est: 'Hari H', status: 'Belum Mulai', note: 'Foto ukuran standar China' },
+      { id: 24, cat: 'F. Pasca-Nikah & KITAS', name: 'Lapor diri ke kantor polisi setempat (PSB)', pic: 'Berdua', est: '1 hari', status: 'Belum Mulai', note: 'Wajib setelah kedatangan/nikah' },
+      { id: 25, cat: 'F. Pasca-Nikah & KITAS', name: 'Apostille buku nikah China & terjemahan ID', pic: 'Berdua', est: '5–10 hari', status: 'Belum Mulai', note: 'Di notaris/instansi China' },
+      { id: 26, cat: 'F. Pasca-Nikah & KITAS', name: 'Lapor pernikahan ke KBRI/KJRI di China', pic: 'Berdua', est: '3–7 hari', status: 'Belum Mulai', note: 'Wajib untuk lapor Dukcapil RI' },
+      { id: 27, cat: 'F. Pasca-Nikah & KITAS', name: 'Lapor Disdukcapil RI & update status kawin di KK & KTP', pic: 'WNI', est: '3–7 hari', status: 'Belum Mulai', note: 'Maks 30 hari setelah kembali ke ID' },
+      { id: 28, cat: 'F. Pasca-Nikah & KITAS', name: 'Urus E-Visa E31A online -> Biometrik & KITAS', pic: 'Berdua', est: '10–21 hari', status: 'Belum Mulai', note: 'Setelah KK & KTP berstatus Kawin' },
+    ];
+
+    const DEFAULT_APOSTILLE = [
+      { id: 1, name: 'SKBM dari KUA', lang: 'Mandarin (ZH)', need: 'Ya', est: '20 Nov 2027', status: 'Belum Mulai' },
+      { id: 2, name: 'Akta Kelahiran WNI', lang: 'Mandarin (ZH)', need: 'Ya', est: '20 Nov 2027', status: 'Belum Mulai' },
+      { id: 3, name: 'KTP & KK WNI', lang: 'Mandarin (ZH)', need: 'Tidak', est: '25 Nov 2027', status: 'Belum Mulai' },
+      { id: 4, name: 'Surat Keterangan Lajang (Chen)', lang: 'Indonesia (ID)', need: 'Ya', est: '15 Nov 2027', status: 'Belum Mulai' },
+      { id: 5, name: 'Buku Nikah China (结婚证)', lang: 'Indonesia (ID)', need: 'Ya', est: '25 Jan 2028', status: 'Belum Mulai' },
+    ];
+
+    const DEFAULT_TIMELINE = [
+      { id: 1, phase: 'H-12 Bulan', loc: 'Indonesia', title: 'Tentukan tanggal & konsep intimate wedding (60 tamu)', pic: 'Berdua', date: '15 Jan 2027', desc: 'Salatiga / Semarang', done: false },
+      { id: 2, phase: 'H-11 Bulan', loc: 'Indonesia', title: 'Tanya KUA & Disdukcapil (SKMI, alur lapor LN)', pic: 'Bride', date: '15 Feb 2027', desc: 'Cek aturan SDM bila lulus ASN', done: false },
+      { id: 3, phase: 'H-9 Bulan', loc: 'Indonesia', title: 'Booking venue resto/villa, katering, dekor & foto', pic: 'Bride', date: '15 Apr 2027', desc: 'DP vendor utama', done: false },
+      { id: 4, phase: 'H-6 Bulan', loc: 'Indonesia', title: 'Booking penerjemah acara bilingual (ID–ZH) & MUA', pic: 'Bride', date: '15 Jul 2027', desc: 'Persiapan hari-H', done: false },
+      { id: 5, phase: 'H-3 Bulan', loc: 'Indonesia', title: 'Chen masuk Islam (SKMI) & beli tiket promo CN–ID', pic: 'Berdua', date: '1 Okt 2027', desc: 'Tiket PP 3 orang keluarga Chen', done: false },
+      { id: 6, phase: 'H-2 Bulan', loc: 'Indonesia', title: 'Buat Akta Pisah Harta di notaris sebelum menikah', pic: 'Berdua', date: '15 Nov 2027', desc: 'Untuk kebebasan SHM WNI', done: false },
+      { id: 7, phase: 'H-2 Bulan', loc: 'ID & CN', title: 'Urus SKBM -> Kemenag -> Terjemahan -> Apostille', pic: 'Bride', date: '22 Nov 2027', desc: 'Plus dokumen lajang Chen', done: false },
+      { id: 8, phase: 'H-1 Bulan', loc: 'Indonesia', title: 'Ajukan Visa S2 China online & biometrik di CVAC', pic: 'Bride', date: '10 Des 2027', desc: 'Bawa Invitation Letter Chen', done: false },
+      { id: 9, phase: 'Hari-H (China)', loc: 'China', title: 'Daftar nikah negara di Marriage Registration Office (民政局)', pic: 'Berdua', date: '15 Jan 2028', desc: 'Terima Buku Nikah China (结婚证)', done: false },
+      { id: 10, phase: 'Pasca-Nikah', loc: 'China', title: 'Lapor polisi (PSB), Apostille buku nikah & lapor KBRI', pic: 'Berdua', date: '1 Feb 2028', desc: 'Syarat lapor Dukcapil RI', done: false },
+      { id: 11, phase: 'Pasca-Nikah', loc: 'Indonesia', title: 'Lapor Disdukcapil, update KK & KTP status Kawin', pic: 'Bride', date: '20 Feb 2028', desc: 'Maks 30 hari setelah kembali', done: false },
+      { id: 12, phase: 'Pasca-Nikah', loc: 'Indonesia', title: 'Ajukan E-Visa E31A & rekam biometrik untuk KITAS', pic: 'Berdua', date: '15 Mar 2028', desc: 'Izin tinggal pasangan WNA', done: false },
+    ];
+
+    const DEFAULT_BUDGET = [
+      { id: 1, cat: 'Pra-Nikah & Legalitas', item: 'Akta Pisah Harta (Notaris)', idr: 2000000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 2, cat: 'Pra-Nikah & Legalitas', item: 'Legalisasi, Apostille & Penerjemah Tersumpah', idr: 1300000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 3, cat: 'Visa S2 & China', item: 'Biaya Visa S2 China (CVAC)', idr: 850000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 4, cat: 'Visa S2 & China', item: 'Tiket PP 1 Orang WNI (Indonesia – China)', idr: 5500000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 5, cat: 'Visa S2 & China', item: 'Tiket PP 3 Orang Keluarga Chen (China – Indonesia)', idr: 0, cny: 7500, realisasi: 0, status: 'Belum DP' },
+      { id: 6, cat: 'Visa S2 & China', item: 'Akomodasi & Pendaftaran Nikah di China', idr: 0, cny: 1500, realisasi: 0, status: 'Belum DP' },
+      { id: 7, cat: 'Visa S2 & China', item: 'Apostille, Terjemahan Buku Nikah & Lapor KBRI', idr: 0, cny: 650, realisasi: 0, status: 'Belum DP' },
+      { id: 8, cat: 'Acara Intimate Wedding', item: 'Venue (Resto / Villa Hemat Salatiga–Semarang)', idr: 5000000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 9, cat: 'Acara Intimate Wedding', item: 'Katering Intimate (60 pax)', idr: 8250000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 10, cat: 'Acara Intimate Wedding', item: 'Dekorasi Akad Minimalis / Backdrop', idr: 3000000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 11, cat: 'Acara Intimate Wedding', item: 'Dokumentasi (Foto & Video Highlight)', idr: 3500000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 12, cat: 'Acara Intimate Wedding', item: 'MUA & Hairdo/Hijabdo Akad', idr: 2000000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 13, cat: 'Acara Intimate Wedding', item: 'Cincin Nikah Sepasang', idr: 4000000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 14, cat: 'Acara Intimate Wedding', item: 'Souvenir Simpel (60 pax)', idr: 1400000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 15, cat: 'Acara Intimate Wedding', item: 'Undangan digital', idr: 400000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 16, cat: 'Acara Intimate Wedding', item: 'Penerjemah Acara Bilingual (ID–ZH)', idr: 1000000, cny: 0, realisasi: 0, status: 'Belum DP' },
+      { id: 17, cat: 'Baju & Seserahan', item: 'Total Busana, Seserahan & Angsul-angsul', idr: 5100000, cny: 120, realisasi: 0, status: 'Belum DP' },
+      { id: 18, cat: 'Pasca-Nikah & KITAS', item: 'E-Visa E31A & Biaya KITAS', idr: 3500000, cny: 0, realisasi: 0, status: 'Belum DP' },
+    ];
+
+    const DEFAULT_SAVINGS = [
+      'Januari 2027', 'Februari 2027', 'Maret 2027', 'April 2027', 'Mei 2027', 'Juni 2027',
+      'Juli 2027', 'Agustus 2027', 'September 2027', 'Oktober 2027', 'November 2027', 'Desember 2027', 'Januari 2028'
+    ].map((m, i) => ({ id: i + 1, month: m, target: 6100000, brideIdr: 0, groomCny: 0 }));
+
+    const DEFAULT_SESERAHAN = [
+      { id: 1, cat: '1. Busana Pengantin (ID & CN)', name: 'Sewa Kebaya / Dress Akad Intimate + Veil', china: 'Tidak', bought: false },
+      { id: 2, cat: '1. Busana Pengantin (ID & CN)', name: 'Sepatu Pengantin + Inner / Hijab', china: 'Tidak', bought: false },
+      { id: 3, cat: '1. Busana Pengantin (ID & CN)', name: 'Sewa Jas / Beskap Akad + Kemeja & Celana', china: 'Tidak', bought: false },
+      { id: 4, cat: '1. Busana Pengantin (ID & CN)', name: 'Sepatu Pantofel + Dasi / Bowtie', china: 'Tidak', bought: false },
+      { id: 5, cat: '1. Busana Pengantin (ID & CN)', name: 'Kemeja Putih Polos Berkerah (Foto Buku Nikah CN)', china: 'Ya', bought: false },
+      { id: 6, cat: '2. Busana Keluarga & Seragam', name: 'Kain / Seragam Orang Tua Bride', china: 'Tidak', bought: false },
+      { id: 7, cat: '2. Busana Keluarga & Seragam', name: 'Kain / Seragam Keluarga Groom (3 Tamu China)', china: 'Tidak', bought: false },
+      { id: 8, cat: '2. Busana Keluarga & Seragam', name: 'Kain Seragam Saudara Kandung & Saksi', china: 'Tidak', bought: false },
+      { id: 9, cat: 'A. Alat Salat', name: 'Mukena', china: 'Tidak', bought: false },
+      { id: 10, cat: 'A. Alat Salat', name: 'Sajadah', china: 'Tidak', bought: false },
+      { id: 11, cat: 'A. Alat Salat', name: 'Al-Quran / Tasbih', china: 'Tidak', bought: false },
+      { id: 12, cat: 'A. Alat Salat', name: '(Tambahan lain jika ada)', china: 'Tidak', bought: false },
+      { id: 13, cat: 'B. Skincare & Bodycare', name: 'Facial Wash (Hada Labo / non-ceramide)', china: 'Tidak', bought: false },
+      { id: 14, cat: 'B. Skincare & Bodycare', name: 'Toner / Hydrating Essence', china: 'Tidak', bought: false },
+      { id: 15, cat: 'B. Skincare & Bodycare', name: 'Serum', china: 'Tidak', bought: false },
+      { id: 16, cat: 'B. Skincare & Bodycare', name: 'Moisturizer', china: 'Tidak', bought: false },
+      { id: 17, cat: 'B. Skincare & Bodycare', name: 'Sunscreen', china: 'Tidak', bought: false },
+      { id: 18, cat: 'B. Skincare & Bodycare', name: 'Body Wash / Scrub / Lotion', china: 'Tidak', bought: false },
+      { id: 19, cat: 'B. Skincare & Bodycare', name: '(Tambahan skincare lain)', china: 'Tidak', bought: false },
+      { id: 20, cat: 'C. Makeup Set', name: 'Cushion / Foundation / BB Cream', china: 'Tidak', bought: false },
+      { id: 21, cat: 'C. Makeup Set', name: 'Bedak (Compact / Loose)', china: 'Tidak', bought: false },
+      { id: 22, cat: 'C. Makeup Set', name: 'Lip Product (Lipstick / Lip Tint)', china: 'Tidak', bought: false },
+      { id: 23, cat: 'C. Makeup Set', name: 'Blush / Eyeshadow / Alis / Mascara', china: 'Tidak', bought: false },
+      { id: 24, cat: 'C. Makeup Set', name: '(Tambahan makeup lain)', china: 'Tidak', bought: false },
+      { id: 25, cat: 'D. Parfum & Body Butter', name: 'Parfum Jasmine Tea', china: 'Tidak', bought: false },
+      { id: 26, cat: 'D. Parfum & Body Butter', name: 'Body Butter / Mist (Aroma Teh)', china: 'Tidak', bought: false },
+      { id: 27, cat: 'D. Parfum & Body Butter', name: '(Tambahan parfum lain)', china: 'Tidak', bought: false },
+      { id: 28, cat: 'E. Tas, Dompet & Alas Kaki', name: 'Tas Harian / Pesta', china: 'Tidak', bought: false },
+      { id: 29, cat: 'E. Tas, Dompet & Alas Kaki', name: 'Dompet / Card Holder', china: 'Tidak', bought: false },
+      { id: 30, cat: 'E. Tas, Dompet & Alas Kaki', name: 'Sepatu / Sandal', china: 'Tidak', bought: false },
+      { id: 31, cat: 'E. Tas, Dompet & Alas Kaki', name: '(Tambahan lain jika ada)', china: 'Tidak', bought: false },
+      { id: 32, cat: 'F. Pakaian', name: 'Baju / Dress / Setelan', china: 'Tidak', bought: false },
+      { id: 33, cat: 'F. Pakaian', name: 'Piyama / Baju Tidur', china: 'Tidak', bought: false },
+      { id: 34, cat: 'F. Pakaian', name: 'Pakaian Dalam (Set)', china: 'Tidak', bought: false },
+      { id: 35, cat: 'F. Pakaian', name: '(Tambahan lain jika ada)', china: 'Tidak', bought: false },
+      { id: 36, cat: 'G. Perhiasan', name: 'Cincin', china: 'Tidak', bought: false },
+      { id: 37, cat: 'G. Perhiasan', name: 'Kalung / Gelang / Anting', china: 'Tidak', bought: false },
+      { id: 38, cat: 'G. Perhiasan', name: '(Tambahan perhiasan lain)', china: 'Tidak', bought: false },
+      { id: 39, cat: 'Angsul-angsul A', name: 'Kemeja / Baju Kasual untuk Chen', china: 'Ya', bought: false },
+      { id: 40, cat: 'Angsul-angsul A', name: 'Dompet / Ikat Pinggang', china: 'Ya', bought: false },
+      { id: 41, cat: 'Angsul-angsul A', name: 'Parfum', china: 'Ya', bought: false },
+      { id: 42, cat: 'Angsul-angsul A', name: 'Sepatu / Aksesoris', china: 'Ya', bought: false },
+      { id: 43, cat: 'Angsul-angsul A', name: '(Tambahan angsul-angsul lain)', china: 'Ya', bought: false },
+      { id: 44, cat: 'Angsul-angsul B', name: 'Sewa / Beli Box Akrilik / Rotan', china: 'Tidak', bought: false },
+      { id: 45, cat: 'Angsul-angsul B', name: 'Jasa Hias / Pita / Bunga', china: 'Tidak', bought: false },
+      { id: 46, cat: 'Angsul-angsul B', name: '(Tambahan perlengkapan lain)', china: 'Tidak', bought: false },
+    ];
+
+    const DEFAULT_GUESTS = [
+      { id: 1, name: 'Keluarga Inti Bride', cat: 'Keluarga Bride', pax: 10, rsvp: 'Hadir' },
+      { id: 2, name: 'Keluarga Inti Chen (3 Orang dari China)', cat: 'Keluarga Groom', pax: 3, rsvp: 'Hadir' },
+      { id: 3, name: 'Uud', cat: 'Teman', pax: 6, rsvp: 'Ragu' },
+      { id: 4, name: 'Lia', cat: 'Teman', pax: 1, rsvp: 'Belum' },
+    ];
+
+    const DEFAULT_PACKING = [
+      { id: 1, cat: 'Map Dokumen Asli', item: 'Paspor Indonesia & Visa S2', done: false },
+      { id: 2, cat: 'Map Dokumen Asli', item: 'SKBM Asli + Legalisasi + Terjemahan Mandarin + Apostille', done: false },
+      { id: 3, cat: 'Map Dokumen Asli', item: 'Akta Pisah Harta (Salinan/Asli)', done: false },
+      { id: 4, cat: 'Map Dokumen Asli', item: 'Pas foto 33x48 mm latar putih (4 lbr)', done: false },
+      { id: 5, cat: 'Map Dokumen Asli', item: 'Rekening Koran 3 bulan terakhir', done: false },
+      { id: 6, cat: 'Barang Pribadi', item: 'Pakaian hangat musim dingin (Januari di China)', done: false },
+      { id: 7, cat: 'Seserahan / Hadiah', item: 'Cincin & hadiah untuk keluarga Chen', done: false },
+    ];
+
+    const DEFAULT_VENDORS = [
+      { id: 1, category: 'Notaris (Pisah Harta)', est: 'Rp2.000.000', name: '', contact: '' },
+      { id: 2, category: 'Penerjemah Tersumpah (ID–ZH)', est: 'Rp400.000', name: '', contact: '' },
+      { id: 3, category: 'Venue Resto / Villa Hemat', est: 'Rp5.000.000', name: '', contact: '' },
+      { id: 4, category: 'Katering Intimate (60 pax)', est: 'Rp8.250.000', name: '', contact: '' },
+      { id: 5, category: 'Dokumentasi (Foto & Video)', est: 'Rp3.500.000', name: '', contact: '' },
+      { id: 6, category: 'MUA & Hairdo/Hijabdo Akad', est: 'Rp2.000.000', name: '', contact: '' },
+      { id: 7, category: 'Penerjemah Acara (Bilingual)', est: 'Rp1.000.000', name: '', contact: '' },
+    ];
+
+    // ==================== STATE ====================
+    let state = loadState();
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.docs) return saved;
+      } catch (e) {}
+      return {
+        rate: 2700,
+        docs: DEFAULT_DOCS,
+        apostille: DEFAULT_APOSTILLE,
+        timeline: DEFAULT_TIMELINE,
+        budget: DEFAULT_BUDGET,
+        savings: DEFAULT_SAVINGS,
+        seserahan: DEFAULT_SESERAHAN,
+        guests: DEFAULT_GUESTS,
+        packing: DEFAULT_PACKING,
+        vendors: DEFAULT_VENDORS,
+      };
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function formatRp(num) { return 'Rp' + Math.round(Number(num) || 0).toLocaleString('id-ID'); }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // ==================== CATEGORY COLORS & TRANSLATION MAPS ====================
+    const CAT_COLORS = {
+      'A. Konsultasi & Pra-Nikah': { bg: 'bg-blush-50', border: 'border-blush-200', badge: 'bg-blush-100 text-blush-600', icon: 'text-blush-500', bar: 'bg-blush-400' },
+      'B. Dokumen WNI': { bg: 'bg-pastelblue-50', border: 'border-pastelblue-100', badge: 'bg-pastelblue-100 text-pastelblue-600', icon: 'text-pastelblue-500', bar: 'bg-pastelblue-500' },
+      'C. Dokumen WNA': { bg: 'bg-sage-50', border: 'border-sage-200', badge: 'bg-sage-100 text-sage-500', icon: 'text-sage-500', bar: 'bg-sage-500' },
+      'D. Visa S2 China': { bg: 'bg-amber-50', border: 'border-amber-200', badge: 'bg-amber-100 text-amber-700', icon: 'text-amber-500', bar: 'bg-amber-400' },
+      'E. Nikah Negara China': { bg: 'bg-purple-50', border: 'border-purple-200', badge: 'bg-purple-100 text-purple-700', icon: 'text-purple-500', bar: 'bg-purple-400' },
+      'F. Pasca-Nikah & KITAS': { bg: 'bg-rosegold-100/70', border: 'border-rosegold-200', badge: 'bg-rosegold-200 text-[#4A3B3D]', icon: 'text-rosegold-500', bar: 'bg-rosegold-400' },
+      'Pra-Nikah & Legalitas': { bg: 'bg-blush-50', border: 'border-blush-200', badge: 'bg-blush-100 text-blush-600', icon: 'text-blush-500', bar: 'bg-blush-400' },
+      'Visa S2 & China': { bg: 'bg-pastelblue-50', border: 'border-pastelblue-100', badge: 'bg-pastelblue-100 text-pastelblue-600', icon: 'text-pastelblue-500', bar: 'bg-pastelblue-500' },
+      'Acara Intimate Wedding': { bg: 'bg-sage-50', border: 'border-sage-200', badge: 'bg-sage-100 text-sage-500', icon: 'text-sage-500', bar: 'bg-sage-500' },
+      'Baju & Seserahan': { bg: 'bg-amber-50', border: 'border-amber-200', badge: 'bg-amber-100 text-amber-700', icon: 'text-amber-500', bar: 'bg-amber-400' },
+      'Pasca-Nikah & KITAS': { bg: 'bg-purple-50', border: 'border-purple-200', badge: 'bg-purple-100 text-purple-700', icon: 'text-purple-500', bar: 'bg-purple-400' },
+    };
+    const DEFAULT_CAT_COLOR = { bg: 'bg-cream-100', border: 'border-rosegold-200', badge: 'bg-white text-rosegold-500', icon: 'text-rosegold-400', bar: 'bg-blush-400' };
+    function getCatColor(cat) { return CAT_COLORS[cat] || DEFAULT_CAT_COLOR; }
+
+    const DOC_CAT_ZH = {
+      'A. Konsultasi & Pra-Nikah': 'A. 婚前咨询与公证',
+      'B. Dokumen WNI': 'B. 印尼方文件 (WNI)',
+      'C. Dokumen WNA': 'C. 中国方文件 (Chen)',
+      'D. Visa S2 China': 'D. 中国 S2 签证',
+      'E. Nikah Negara China': 'E. 中国民政局领证',
+      'F. Pasca-Nikah & KITAS': 'F. 婚后与 KITAS',
+    };
+    const CAT_ZH = {
+      'Pra-Nikah & Legalitas': '婚前与法律手续',
+      'Visa S2 & China': 'S2签证与中国行程',
+      'Acara Intimate Wedding': '小型婚礼现场',
+      'Baju & Seserahan': '礼服与聘礼',
+      'Pasca-Nikah & KITAS': '婚后与 KITAS',
+    };
+    const SESERAHAN_CAT_ZH = {
+      '1. Busana Pengantin (ID & CN)': '1. 新人礼服 (中印)',
+      '2. Busana Keluarga & Seragam': '2. 家人服装与统一布料',
+      'A. Alat Salat': 'A. 礼拜用品',
+      'B. Skincare & Bodycare': 'B. 护肤与洗护',
+      'C. Makeup Set': 'C. 彩妆套装',
+      'D. Parfum & Body Butter': 'D. 香水与润肤霜',
+      'E. Tas, Dompet & Alas Kaki': 'E. 包袋、钱包与鞋履',
+      'F. Pakaian': 'F. 服饰',
+      'G. Perhiasan': 'G. 首饰',
+      'Angsul-angsul A': '回礼 A (男方)',
+      'Angsul-angsul B': '回礼 B (礼盒包装)',
+    };
+    const DOC_ZH_MAP = {};
+    const APOSTILLE_ZH = {
+      1: 'KUA 单身证明 (SKBM)',
+      2: '印尼公民出生证明 (Akta Kelahiran)',
+      3: '印尼身份证与户口本 (KTP & KK)',
+      4: '单身证明 (Chen)',
+      5: '中国结婚证 (结婚证)',
+    };
+    const TIMELINE_ZH_MAP = {};
+    const BUDGET_ITEM_ZH = {};
+    const MONTH_ZH = {
+      'Januari 2027': '2027年1月', 'Februari 2027': '2027年2月', 'Maret 2027': '2027年3月',
+      'April 2027': '2027年4月', 'Mei 2027': '2027年5月', 'Juni 2027': '2027年6月',
+      'Juli 2027': '2027年7月', 'Agustus 2027': '2027年8月', 'September 2027': '2027年9月',
+      'Oktober 2027': '2027年10月', 'November 2027': '2027年11月', 'Desember 2027': '2027年12月',
+      'Januari 2028': '2028年1月',
+    };
+    const SESERAHAN_NAME_ZH = {};
+    const PACKING_ZH = {};
+    const VENDOR_CAT_ZH = {};
+
+    function updateCountdowns() {
+      const now = new Date();
+      const targetId = new Date('2027-12-20T00:00:00');
+      const targetCn = new Date('2028-01-15T00:00:00');
+      const daysId = Math.max(0, Math.ceil((targetId - now) / (1000 * 60 * 60 * 24)));
+      const daysCn = Math.max(0, Math.ceil((targetCn - now) / (1000 * 60 * 60 * 24)));
+      const suffix = currentLang === 'zh' ? ' 天后' : ' hari lagi';
+      const elId = document.getElementById('cd-id');
+      const elCn = document.getElementById('cd-cn');
+      if (elId) elId.textContent = `${daysId}${suffix}`;
+      if (elCn) elCn.textContent = `${daysCn}${suffix}`;
+    }
+
+    function renderDashboard() {
+      updateCountdowns();
+
+      const totalBudget = state.budget.reduce((sum, b) => sum + Number(b.idr || 0) + (Number(b.cny || 0) * state.rate), 0);
+      const totalRealisasi = state.budget.reduce((sum, b) => sum + Number(b.realisasi || 0), 0);
+      const sisaBudget = totalBudget - totalRealisasi;
+      const totalSaving = state.savings.reduce((sum, s) => sum + Number(s.brideIdr || 0) + (Number(s.groomCny || 0) * state.rate), 0);
+      const targetSaving = state.savings.reduce((sum, s) => sum + Number(s.target || 0), 0) || 1;
+      const savingPct = Math.round((totalSaving / targetSaving) * 100);
+      const doneDocs = state.docs.filter(d => d.status === 'Selesai').length;
+      const totalDocs = state.docs.length || 1;
+      const docsPct = Math.round((doneDocs / totalDocs) * 100);
+
+      document.getElementById('kpi-total-budget').textContent = formatRp(totalBudget);
+      document.getElementById('kpi-total-realisasi').textContent = formatRp(totalRealisasi);
+      document.getElementById('kpi-sisa-budget').textContent = `${currentLang === 'zh' ? '剩余' : 'Sisa'}: ${formatRp(sisaBudget)}`;
+      document.getElementById('kpi-saving-total').textContent = formatRp(totalSaving);
+      document.getElementById('kpi-saving-pct').textContent = `${savingPct}% ${currentLang === 'zh' ? '目标' : 'dari target'} ${formatRp(targetSaving)}`;
+      document.getElementById('kpi-docs-progress').textContent = `${doneDocs} / ${state.docs.length}`;
+      document.getElementById('kpi-docs-pct').textContent = `${docsPct}% ${t('statusDone')}`;
+
+      // Budget Allocation Bars
+      const budgetCats = [...new Set(state.budget.map(b => b.cat))];
+      document.getElementById('dashboard-budget-bars').innerHTML = budgetCats.map(cat => {
+        const catTotal = state.budget.filter(b => b.cat === cat).reduce((s, b) => s + Number(b.idr || 0) + (Number(b.cny || 0) * state.rate), 0);
+        const pct = totalBudget > 0 ? Math.round((catTotal / totalBudget) * 100) : 0;
+        const c = getCatColor(cat);
+        const label = currentLang === 'zh' ? (CAT_ZH[cat] || cat) : cat;
+        return `
+          <div>
+            <div class="mb-1 flex items-center justify-between text-xs font-semibold">
+              <span class="text-[#4A3B3D]">${label}</span>
+              <span class="text-rosegold-500">${formatRp(catTotal)} (${pct}%)</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-cream-200">
+              <div class="h-full rounded-full ${c.bar || 'bg-blush-400'} transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Document Phases (A-F)
+      const docCats = [...new Set(state.docs.map(d => d.cat))];
+      document.getElementById('dashboard-doc-phases').innerHTML = docCats.map(cat => {
+        const items = state.docs.filter(d => d.cat === cat);
+        const done = items.filter(d => d.status === 'Selesai').length;
+        const pct = items.length > 0 ? Math.round((done / items.length) * 100) : 0;
+        const c = getCatColor(cat);
+        const label = currentLang === 'zh' ? (DOC_CAT_ZH[cat] || cat) : cat;
+        return `
+          <div>
+            <div class="mb-1 flex items-center justify-between text-xs font-semibold">
+              <span class="text-[#4A3B3D]">${label}</span>
+              <span class="text-rosegold-500">${done} / ${items.length} (${pct}%)</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-cream-200">
+              <div class="h-full rounded-full ${c.bar || 'bg-pastelblue-500'} transition-all" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== PIC OPTIONS (AUTO DROPDOWN) ====================
+    const PIC_OPTIONS = [
+      { value: 'Vita', id: 'Vita (Bride)', zh: '新娘 (Vita)' },
+      { value: 'Chen', id: 'Chen (Groom)', zh: '新郎 (Chen)' },
+      { value: 'Berdua', id: 'Berdua', zh: '双方' },
+      { value: 'Keluarga Bride', id: 'Keluarga Bride', zh: '女方家人' },
+      { value: 'Keluarga Groom', id: 'Keluarga Groom', zh: '男方家人' },
+      { value: 'WO / Vendor', id: 'WO / Vendor', zh: '婚礼策划 / 商家' },
+      { value: 'Penerjemah', id: 'Penerjemah', zh: '翻译' },
+    ];
+    function getPicOptionsHtml(selectedVal) {
+      const normalized = (selectedVal === 'WNI' || selectedVal === 'Bride') ? 'Vita' : selectedVal;
+      return PIC_OPTIONS.map(o => {
+        const label = currentLang === 'zh' ? o.zh : o.id;
+        return `<option value="${o.value}" ${o.value === normalized ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+    }
+
+    function renderDocs() {
+      const catFilter = document.getElementById('filter-doc-cat')?.value || 'ALL';
+      const statusFilter = document.getElementById('filter-doc-status')?.value || 'ALL';
+      const filtered = state.docs.filter(d =>
+        (catFilter === 'ALL' || d.cat === catFilter) &&
+        (statusFilter === 'ALL' || d.status === statusFilter)
+      );
+
+      const cats = [...new Set(filtered.map(d => d.cat))];
+      document.getElementById('docs-list-container').innerHTML = cats.map(cat => {
+        const items = filtered.filter(d => d.cat === cat);
+        const doneCount = items.filter(d => d.status === 'Selesai').length;
+        const catLabel = currentLang === 'zh' ? (DOC_CAT_ZH[cat] || cat) : cat;
+        const c = getCatColor(cat);
+        return `
+          <details open class="glass-card overflow-hidden rounded-3xl border ${c.border}">
+            <summary class="flex cursor-pointer list-none items-center justify-between ${c.bg} px-5 py-3.5 transition hover:opacity-90">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="folder-heart" class="h-4 w-4 ${c.icon || 'text-blush-500'}"></i>
+                <span class="font-serif text-sm font-bold text-[#4A3B3D] sm:text-base">${catLabel}</span>
+              </div>
+              <span class="rounded-full ${c.badge} px-2.5 py-0.5 text-[11px] font-bold shadow-sm">${doneCount} / ${items.length} ${t('statusDone')}</span>
+            </summary>
+            <div class="divide-y divide-cream-200 p-2 sm:p-3">
+              ${items.map(d => {
+                const zh = (currentLang === 'zh' && !d.custom) ? DOC_ZH_MAP[d.id] : null;
+                const badgeClass = d.status === 'Selesai'
+                  ? 'bg-sage-100 text-sage-500'
+                  : d.status === 'Proses' ? 'bg-pastelblue-100 text-pastelblue-600' : 'bg-cream-200 text-[#7D666A]';
+                return `
+                  <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3 transition hover:bg-cream-50">
+                    <div class="flex-1 space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <label class="inline-flex items-center gap-1 rounded-lg bg-cream-100 px-2 py-0.5 text-[10px] font-semibold text-rosegold-500">
+                          <span>PIC:</span>
+                          <select onchange="updateDocPic(${d.id}, this.value)" class="cursor-pointer bg-transparent font-bold text-rosegold-500 focus:outline-none">
+                            ${getPicOptionsHtml(d.pic)}
+                          </select>
+                        </label>
+                        <span class="text-[10px] text-[#7D666A]">${d.est}</span>
+                      </div>
+                      <h4 class="text-sm font-bold text-[#4A3B3D]">${zh ? zh.name : d.name}</h4>
+                      <p class="text-xs text-[#6B5558]">${zh ? zh.note : d.note}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <select onchange="updateDocStatus(${d.id}, this.value)" class="rounded-xl px-2.5 py-1.5 text-xs font-bold ${badgeClass}">
+                        <option value="Belum Mulai" ${d.status === 'Belum Mulai' ? 'selected' : ''}>${t('statusNotStarted')}</option>
+                        <option value="Proses" ${d.status === 'Proses' ? 'selected' : ''}>${t('statusInProgress')}</option>
+                        <option value="Selesai" ${d.status === 'Selesai' ? 'selected' : ''}>${t('statusDone')}</option>
+                      </select>
+                      <button onclick="openEditDocModal(${d.id})" title="Edit" class="rounded-lg p-1.5 text-[#7D666A] hover:bg-blush-100 hover:text-blush-600"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                      <button onclick="deleteDoc(${d.id})" title="Hapus" class="rounded-lg p-1.5 text-[#7D666A] hover:bg-red-50 hover:text-red-500"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </details>`;
+      }).join('');
+
+      document.getElementById('apostille-tbody').innerHTML = state.apostille.map(a => {
+        const nameLabel = currentLang === 'zh' ? (APOSTILLE_ZH[a.id] || a.name) : a.name;
+        const langLabel = currentLang === 'zh'
+          ? (a.lang.includes('Mandarin') ? '中文 (ZH)' : '印尼语 (ID)')
+          : a.lang;
+        const needLabel = a.need === 'Ya' ? t('yes') : t('no');
+        return `
+          <tr>
+            <td class="py-3 font-semibold text-[#4A3B3D]">${nameLabel}</td>
+            <td class="py-3 text-[#6B5558]">${langLabel}</td>
+            <td class="py-3"><span class="rounded-lg px-2 py-0.5 text-[11px] font-bold ${a.need === 'Ya' ? 'bg-blush-100 text-blush-600' : 'bg-cream-100 text-[#7D666A]'}">${needLabel}</span></td>
+            <td class="py-3 text-[#6B5558]">${a.est}</td>
+            <td class="py-3">
+              <select onchange="updateApostilleStatus(${a.id}, this.value)" class="rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-xs font-semibold">
+                <option value="Belum Mulai" ${a.status === 'Belum Mulai' ? 'selected' : ''}>${t('statusNotStarted')}</option>
+                <option value="Proses" ${a.status === 'Proses' ? 'selected' : ''}>${t('statusInProgress')}</option>
+                <option value="Selesai" ${a.status === 'Selesai' ? 'selected' : ''}>${t('statusDone')}</option>
+              </select>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      if (!container) return;
+      container.innerHTML = state.timeline.map(item => {
+        const zh = (currentLang === 'zh' && !item.custom) ? TIMELINE_ZH_MAP[item.id] : null;
+        return `
+        <div class="relative flex gap-4">
+          <button onclick="toggleTimeline(${item.id})"
+            class="absolute -left-6 top-3 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition sm:-left-10 sm:h-6 sm:w-6 ${
+              item.done ? 'border-sage-500 bg-sage-500 text-white' : 'border-blush-400 bg-white text-transparent hover:border-blush-500'
+            }">
+            <i data-lucide="check" class="h-3 w-3"></i>
+          </button>
+          <div class="glass-card w-full rounded-2xl p-4 transition ${item.done ? 'opacity-75' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-lg bg-blush-100 px-2.5 py-0.5 text-[11px] font-bold text-blush-600">${zh ? zh.phase : item.phase}</span>
+                <span class="rounded-lg bg-pastelblue-50 px-2 py-0.5 text-[11px] font-semibold text-pastelblue-600">${zh ? zh.loc : item.loc}</span>
+                <label class="inline-flex items-center gap-1 rounded-lg bg-cream-100 px-2 py-0.5 text-[11px] font-semibold text-rosegold-500">
+                  <span>PIC:</span>
+                  <select onchange="updateTimelinePic(${item.id}, this.value)" class="cursor-pointer bg-transparent font-bold text-rosegold-500 focus:outline-none">
+                    ${getPicOptionsHtml(item.pic)}
+                  </select>
+                </label>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-[#7D666A]">${item.date}</span>
+                <button onclick="openEditTimelineModal(${item.id})" title="Edit" class="rounded-lg p-1 text-[#7D666A] hover:bg-blush-100 hover:text-blush-600"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                <button onclick="deleteTimeline(${item.id})" title="Hapus" class="rounded-lg p-1 text-[#7D666A] hover:bg-red-50 hover:text-red-500"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+              </div>
+            </div>
+            <h4 class="mt-2 text-sm font-bold text-[#4A3B3D] ${item.done ? 'line-through' : ''}">${zh ? zh.title : item.title}</h4>
+            <p class="mt-0.5 text-xs text-[#6B5558]">${zh ? zh.desc : item.desc}</p>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderBudget() {
+      const catFilter = document.getElementById('filter-budget-cat')?.value || 'ALL';
+      const filtered = state.budget.filter(b => catFilter === 'ALL' || b.cat === catFilter);
+      const totalReal = state.budget.reduce((sum, b) => sum + Number(b.realisasi || 0), 0);
+      document.getElementById('budget-realisasi-summary').textContent = `${t('kpiRealLabel')}: ${formatRp(totalReal)}`;
+
+      const cats = [...new Set(filtered.map(b => b.cat))];
+      document.getElementById('budget-groups-container').innerHTML = cats.map(cat => {
+        const items = filtered.filter(b => b.cat === cat);
+        const catTotalEst = items.reduce((s, b) => s + Number(b.idr || 0) + (Number(b.cny || 0) * state.rate), 0);
+        const catLabel = currentLang === 'zh' ? (CAT_ZH[cat] || cat) : cat;
+        const c = getCatColor(cat);
+        return `
+          <details open class="overflow-hidden rounded-2xl border ${c.border} bg-white/90">
+            <summary class="flex cursor-pointer list-none items-center justify-between ${c.bg} px-4 py-3 transition hover:opacity-90">
+              <span class="font-serif text-sm font-bold text-[#4A3B3D]">${catLabel} (${items.length})</span>
+              <span class="rounded-full ${c.badge} px-2.5 py-0.5 text-xs font-bold">${formatRp(catTotalEst)}</span>
+            </summary>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[740px] text-left text-xs sm:text-sm">
+                <thead class="border-b border-cream-200 bg-cream-50/50 text-[11px] text-rosegold-500">
+                  <tr>
+                    <th class="px-4 py-2 font-semibold">${t('thItem')}</th>
+                    <th class="px-4 py-2 text-right font-semibold">Est. IDR</th>
+                    <th class="px-4 py-2 text-right font-semibold">Est. CNY</th>
+                    <th class="px-4 py-2 text-right font-semibold">${t('thTotalEst')}</th>
+                    <th class="px-4 py-2 text-right font-semibold">${t('thRealisasi')}</th>
+                    <th class="px-4 py-2 text-center font-semibold">${t('thStatus')}</th>
+                    <th class="px-4 py-2 text-center font-semibold">${t('thAction')}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-cream-200">
+                  ${items.map(b => {
+                    const totalRp = Number(b.idr || 0) + (Number(b.cny || 0) * state.rate);
+                    const itemLabel = (currentLang === 'zh' && !b.custom) ? (BUDGET_ITEM_ZH[b.id] || b.item) : b.item;
+                    return `
+                      <tr class="hover:bg-blush-50/40">
+                        <td class="px-4 py-2.5 font-semibold text-[#4A3B3D]">${itemLabel}</td>
+                        <td class="px-4 py-2.5 text-right">
+                          <input type="number" min="0" step="50000" value="${b.idr || 0}" onchange="updateBudgetField(${b.id}, 'idr', this.value)"
+                            class="w-24 rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-right text-xs focus:border-blush-400 focus:outline-none" />
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <input type="number" min="0" step="50" value="${b.cny || 0}" onchange="updateBudgetField(${b.id}, 'cny', this.value)"
+                            class="w-20 rounded-lg border border-pastelblue-100 bg-white px-2 py-1 text-right text-xs text-pastelblue-600 focus:border-pastelblue-500 focus:outline-none" />
+                        </td>
+                        <td class="px-4 py-2.5 text-right text-xs font-bold text-rosegold-500">${formatRp(totalRp)}</td>
+                        <td class="px-4 py-2.5 text-right">
+                          <input type="number" min="0" step="50000" value="${b.realisasi || 0}" onchange="updateBudgetRealisasi(${b.id}, this.value)"
+                            class="w-24 rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-right text-xs font-semibold text-sage-500 focus:border-blush-400 focus:outline-none" />
+                        </td>
+                        <td class="px-4 py-2.5 text-center">
+                          <select onchange="updateBudgetStatus(${b.id}, this.value)" class="rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-xs font-semibold">
+                            <option value="Belum DP" ${b.status === 'Belum DP' ? 'selected' : ''}>${t('statusNoDP')}</option>
+                            <option value="DP" ${b.status === 'DP' ? 'selected' : ''}>${t('statusDP')}</option>
+                            <option value="Lunas" ${b.status === 'Lunas' ? 'selected' : ''}>${t('statusPaid')}</option>
+                          </select>
+                        </td>
+                        <td class="px-4 py-2.5 text-center">
+                          <div class="flex items-center justify-center gap-1">
+                            <button onclick="openEditBudgetModal(${b.id})" class="rounded p-1 text-[#7D666A] hover:bg-blush-100 hover:text-blush-600"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                            <button onclick="deleteBudget(${b.id})" class="rounded p-1 text-[#7D666A] hover:bg-red-50 hover:text-red-500"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                          </div>
+                        </td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </details>`;
+      }).join('');
+
+      let running = 0;
+      document.getElementById('saving-tbody').innerHTML = state.savings.map(s => {
+        const monthTotal = Number(s.brideIdr || 0) + (Number(s.groomCny || 0) * state.rate);
+        running += monthTotal;
+        const monthLabel = currentLang === 'zh' ? (MONTH_ZH[s.month] || s.month) : s.month;
+        return `
+          <tr class="hover:bg-blush-50/40">
+            <td class="px-4 py-3 font-semibold text-[#4A3B3D]">${monthLabel}</td>
+            <td class="px-4 py-3 text-right">
+              <input type="number" min="0" step="100000" value="${s.target || 0}" onchange="updateSaving(${s.id}, 'target', this.value)"
+                class="w-28 rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-right text-xs font-semibold text-rosegold-500 focus:border-blush-400 focus:outline-none" />
+            </td>
+            <td class="px-4 py-3 text-right">
+              <input type="number" min="0" step="100000" value="${s.brideIdr || 0}" onchange="updateSaving(${s.id}, 'brideIdr', this.value)"
+                class="w-28 rounded-lg border border-blush-200 bg-white px-2 py-1 text-right text-xs font-semibold text-blush-600 focus:border-blush-400 focus:outline-none" />
+            </td>
+            <td class="px-4 py-3 text-right">
+              <input type="number" min="0" step="100" value="${s.groomCny || 0}" onchange="updateSaving(${s.id}, 'groomCny', this.value)"
+                class="w-20 rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-right text-xs text-pastelblue-600" />
+            </td>
+            <td class="px-4 py-3 text-right text-xs font-bold text-blush-600">${formatRp(monthTotal)}</td>
+            <td class="px-4 py-3 text-right text-xs font-bold text-sage-500">${formatRp(running)}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderSeserahan() {
+      const catFilter = document.getElementById('filter-seserahan-cat')?.value || 'ALL';
+      const chinaFilter = document.getElementById('filter-seserahan-china')?.value || 'ALL';
+      const boughtCount = state.seserahan.filter(s => s.bought).length;
+      document.getElementById('seserahan-summary').textContent = `${boughtCount} / ${state.seserahan.length} ${t('bought')}`;
+
+      const filtered = state.seserahan.filter(s =>
+        (catFilter === 'ALL' || s.cat === catFilter) &&
+        (chinaFilter === 'ALL' || s.china === chinaFilter)
+      );
+
+      const cats = [...new Set(filtered.map(s => s.cat))];
+      document.getElementById('seserahan-grid').innerHTML = cats.map(cat => {
+        const items = filtered.filter(s => s.cat === cat);
+        const doneCount = items.filter(s => s.bought).length;
+        const catLabel = currentLang === 'zh' ? (SESERAHAN_CAT_ZH[cat] || cat) : cat;
+        const c = getCatColor(cat);
+        return `
+          <details open class="glass-card overflow-hidden rounded-3xl border ${c.border}">
+            <summary class="flex cursor-pointer list-none items-center justify-between ${c.bg} px-5 py-3.5 transition hover:opacity-90">
+              <span class="font-serif text-sm font-bold text-[#4A3B3D]">${catLabel}</span>
+              <span class="rounded-full ${c.badge} px-2.5 py-0.5 text-[11px] font-bold shadow-sm">${doneCount} / ${items.length} ${t('bought')}</span>
+            </summary>
+            <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
+              ${items.map(s => {
+                const nameLabel = (currentLang === 'zh' && !s.custom) ? (SESERAHAN_NAME_ZH[s.id] || s.name) : s.name;
+                return `
+                  <div class="flex items-start justify-between gap-2 rounded-2xl border border-cream-200 bg-white p-3.5 transition ${s.bought ? 'opacity-75' : ''}">
+                    <div class="space-y-1">
+                      <span class="inline-block rounded-lg px-2 py-0.5 text-[10px] font-semibold ${s.china === 'Ya' ? 'bg-pastelblue-100 text-pastelblue-600' : 'bg-cream-100 text-[#7D666A]'}">
+                        ${t('chinaCarry')} ${s.china === 'Ya' ? t('yes') : t('no')}
+                      </span>
+                      <h4 class="text-sm font-bold text-[#4A3B3D] ${s.bought ? 'line-through' : ''}">${nameLabel}</h4>
+                    </div>
+                    <div class="flex flex-col items-end gap-1.5">
+                      <button onclick="toggleSeserahan(${s.id})"
+                        class="shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition ${
+                          s.bought ? 'bg-sage-100 text-sage-500 border border-sage-200' : 'bg-blush-500 text-white hover:bg-blush-600'
+                        }">
+                        ${s.bought ? t('bought') : t('buy')}
+                      </button>
+                      <div class="flex items-center gap-1">
+                        <button onclick="openEditSeserahanModal(${s.id})" class="rounded p-1 text-[#7D666A] hover:bg-blush-100 hover:text-blush-600"><i data-lucide="pencil" class="h-3 w-3"></i></button>
+                        <button onclick="deleteSeserahan(${s.id})" class="rounded p-1 text-[#7D666A] hover:bg-red-50 hover:text-red-500"><i data-lucide="trash-2" class="h-3 w-3"></i></button>
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </details>`;
+      }).join('');
+    }
+
+    function renderGuests() {
+      const totalPax = state.guests.reduce((s, g) => s + Number(g.pax || 0), 0);
+      document.getElementById('guest-pax-summary').textContent = `${totalPax} / 60 pax`;
+      document.getElementById('guest-tbody').innerHTML = state.guests.map(g => `
+        <tr class="hover:bg-blush-50/40">
+          <td class="px-4 py-3 font-semibold text-[#4A3B3D]">${g.name}</td>
+          <td class="px-4 py-3 text-xs text-rosegold-500">${g.cat}</td>
+          <td class="px-4 py-3 text-center">
+            <input type="number" min="1" value="${g.pax}" onchange="updateGuestPax(${g.id}, this.value)"
+              class="w-16 rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-center text-xs font-bold focus:border-blush-400 focus:outline-none" />
+          </td>
+          <td class="px-4 py-3 text-center">
+            <select onchange="updateGuestRsvp(${g.id}, this.value)" class="rounded-lg border border-rosegold-200 bg-white px-2 py-1 text-xs font-semibold">
+              <option value="Hadir" ${g.rsvp === 'Hadir' ? 'selected' : ''}>Hadir</option>
+              <option value="Ragu" ${g.rsvp === 'Ragu' ? 'selected' : ''}>Ragu</option>
+              <option value="Belum" ${g.rsvp === 'Belum' ? 'selected' : ''}>Belum</option>
+            </select>
+          </td>
+          <td class="px-4 py-3 text-center">
+            <button onclick="deleteGuest(${g.id})" class="text-xs font-semibold text-blush-600 hover:underline">Hapus</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function renderChinaExtras() {
+      document.getElementById('packing-list').innerHTML = state.packing.map(p => {
+        const zh = currentLang === 'zh' ? PACKING_ZH[p.id] : null;
+        return `
+          <label class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-cream-200 bg-white p-3 transition hover:bg-blush-50/40">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePacking(${p.id})" class="h-4 w-4 accent-blush-500" />
+              <div>
+                <div class="text-xs font-bold text-[#4A3B3D] ${p.done ? 'line-through opacity-60' : ''}">${zh ? zh.item : p.item}</div>
+                <div class="text-[10px] text-rosegold-400">${zh ? zh.cat : p.cat}</div>
+              </div>
+            </div>
+          </label>`;
+      }).join('');
+
+      document.getElementById('vendor-tbody').innerHTML = state.vendors.map(v => {
+        const catLabel = currentLang === 'zh' ? (VENDOR_CAT_ZH[v.category] || v.category) : v.category;
+        return `
+          <tr>
+            <td class="px-4 py-2.5 font-semibold text-[#4A3B3D]">${catLabel}</td>
+            <td class="px-4 py-2.5 text-xs text-rosegold-500 font-semibold">${v.est}</td>
+            <td class="px-4 py-2.5">
+              <input type="text" placeholder="${currentLang === 'zh' ? '商家名称...' : 'Nama vendor...'}" value="${v.name}" onchange="updateVendor(${v.id}, 'name', this.value)" class="w-full rounded-lg border border-rosegold-200 bg-white px-2.5 py-1.5 text-xs" />
+            </td>
+            <td class="px-4 py-2.5">
+              <input type="text" placeholder="WA / WeChat..." value="${v.contact}" onchange="updateVendor(${v.id}, 'contact', this.value)" class="w-full rounded-lg border border-rosegold-200 bg-white px-2.5 py-1.5 text-xs" />
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderDocs();
+      renderTimeline();
+      renderBudget();
+      renderSeserahan();
+      renderGuests();
+      renderChinaExtras();
+      lucide.createIcons();
+    }
+
+    // ==================== MUTATORS ====================
+    function updateDocStatus(id, val) {
+      const item = state.docs.find(d => d.id === id);
+      if (item) { item.status = val; saveState(); renderDashboard(); renderDocs(); lucide.createIcons(); showToast('Status dokumen diperbarui'); }
+    }
+    function updateDocPic(id, val) {
+      const item = state.docs.find(d => d.id === id);
+      if (item) { item.pic = val; saveState(); showToast('PIC dokumen diperbarui'); }
+    }
+    function updateApostilleStatus(id, val) {
+      const item = state.apostille.find(a => a.id === id);
+      if (item) { item.status = val; saveState(); renderDocs(); showToast('Status Apostille diperbarui'); }
+    }
+    function toggleTimeline(id) {
+      const item = state.timeline.find(t => t.id === id);
+      if (item) { item.done = !item.done; saveState(); renderTimeline(); lucide.createIcons(); }
+    }
+    function updateTimelinePic(id, val) {
+      const item = state.timeline.find(t => t.id === id);
+      if (item) { item.pic = val; saveState(); showToast('PIC timeline diperbarui'); }
+    }
+    function toggleTimeline(id) {
+      const item = state.timeline.find(t => t.id === id);
+      if (item) { item.done = !item.done; saveState(); renderTimeline(); lucide.createIcons(); }
+    }
+    function updateBudgetRealisasi(id, val) {
+      const item = state.budget.find(b => b.id === id);
+      if (item) { item.realisasi = Number(val) || 0; saveState(); renderDashboard(); renderBudget(); }
+    }
+    function updateBudgetField(id, field, val) {
+      const item = state.budget.find(b => b.id === id);
+      if (item) { item[field] = Number(val) || 0; saveState(); renderDashboard(); renderBudget(); lucide.createIcons(); }
+    }
+    function updateBudgetStatus(id, val) {
+      const item = state.budget.find(b => b.id === id);
+      if (item) { item.status = val; saveState(); showToast('Status pembayaran disimpan'); }
+    }
+    function updateSaving(id, field, val) {
+      const item = state.savings.find(s => s.id === id);
+      if (item) { item[field] = Number(val) || 0; saveState(); renderDashboard(); renderBudget(); }
+    }
+    function toggleSeserahan(id) {
+      const item = state.seserahan.find(s => s.id === id);
+      if (item) { item.bought = !item.bought; saveState(); renderSeserahan(); }
+    }
+    function addGuest() {
+      const name = document.getElementById('new-guest-name').value.trim();
+      const cat = document.getElementById('new-guest-cat').value;
+      const pax = Number(document.getElementById('new-guest-pax').value) || 1;
+      if (!name) return;
+      state.guests.push({ id: Date.now(), name, cat, pax, rsvp: 'Belum' });
+      document.getElementById('new-guest-name').value = '';
+      saveState(); renderGuests(); showToast('Tamu ditambahkan');
+    }
+    function updateGuestRsvp(id, val) {
+      const item = state.guests.find(g => g.id === id);
+      if (item) { item.rsvp = val; saveState(); }
+    }
+    function updateGuestPax(id, val) {
+      const item = state.guests.find(g => g.id === id);
+      if (item) {
+        item.pax = Math.max(1, Number(val) || 1);
+        saveState();
+        renderGuests();
+        showToast('Jumlah pax diperbarui');
+      }
+    }
+    function deleteGuest(id) {
+      state.guests = state.guests.filter(g => g.id !== id);
+      saveState(); renderGuests();
+    }
+    function togglePacking(id) {
+      const item = state.packing.find(p => p.id === id);
+      if (item) { item.done = !item.done; saveState(); renderChinaExtras(); }
+    }
+    function updateVendor(id, field, val) {
+      const item = state.vendors.find(v => v.id === id);
+      if (item) { item[field] = val; saveState(); }
+    }
+
+    // ==================== CRUD MODALS (EDITABLE) ====================
+    function openEditModal(title, html, onSave) {
+      document.getElementById('edit-modal-title').textContent = title;
+      document.getElementById('edit-modal-body').innerHTML = html;
+      const btn = document.getElementById('edit-modal-save');
+      btn.onclick = () => { onSave(); closeEditModal(); };
+      document.getElementById('edit-modal').classList.remove('hidden');
+      document.getElementById('edit-modal').classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+      document.getElementById('edit-modal').classList.remove('flex');
+    }
+
+    // Docs CRUD
+    function openAddDocModal() {
+      const cats = Object.keys(DOC_CAT_ZH);
+      openEditModal('Tambah Dokumen Baru', `
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kategori</label>
+          <select id="m-doc-cat" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">${cats.map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Nama Dokumen</label>
+          <input id="m-doc-name" type="text" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" placeholder="Contoh: Fotokopi Akta..." /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">PIC</label>
+            <select id="m-doc-pic" class="mt-1 w-full rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs">${getPicOptionsHtml('Vita')}</select></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Estimasi Waktu</label>
+            <input id="m-doc-est" type="text" value="1–3 hari" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Catatan</label>
+          <input id="m-doc-note" type="text" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+      `, () => {
+        const name = document.getElementById('m-doc-name').value.trim();
+        if (!name) return;
+        state.docs.push({
+          id: Date.now(), cat: document.getElementById('m-doc-cat').value, name,
+          pic: document.getElementById('m-doc-pic').value.trim() || 'Vita',
+          est: document.getElementById('m-doc-est').value.trim() || '-',
+          note: document.getElementById('m-doc-note').value.trim(),
+          status: 'Belum Mulai', custom: true
+        });
+        saveState(); renderAll(); showToast('Dokumen ditambahkan!');
+      });
+    }
+    function openEditDocModal(id) {
+      const d = state.docs.find(x => x.id === id);
+      if (!d) return;
+      const cats = Object.keys(DOC_CAT_ZH);
+      openEditModal('Edit Dokumen', `
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kategori</label>
+          <select id="m-doc-cat" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">${cats.map(c => `<option value="${c}" ${c === d.cat ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Nama Dokumen</label>
+          <input id="m-doc-name" type="text" value="${d.name}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">PIC</label>
+            <select id="m-doc-pic" class="mt-1 w-full rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs">${getPicOptionsHtml(d.pic)}</select></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Estimasi Waktu</label>
+            <input id="m-doc-est" type="text" value="${d.est}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Catatan</label>
+          <input id="m-doc-note" type="text" value="${d.note}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+      `, () => {
+        d.cat = document.getElementById('m-doc-cat').value;
+        d.name = document.getElementById('m-doc-name').value.trim() || d.name;
+        d.pic = document.getElementById('m-doc-pic').value.trim();
+        d.est = document.getElementById('m-doc-est').value.trim();
+        d.note = document.getElementById('m-doc-note').value.trim();
+        d.custom = true;
+        saveState(); renderAll(); showToast('Dokumen diperbarui!');
+      });
+    }
+    function deleteDoc(id) {
+      state.docs = state.docs.filter(d => d.id !== id);
+      saveState(); renderAll(); showToast('Dokumen dihapus');
+    }
+
+    // Budget CRUD
+    function openAddBudgetModal() {
+      const cats = Object.keys(CAT_ZH);
+      openEditModal('Tambah Item Budget', `
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kategori</label>
+          <select id="m-bud-cat" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">${cats.map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Nama Item</label>
+          <input id="m-bud-item" type="text" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" placeholder="Contoh: Sewa Sound System" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">Estimasi IDR</label>
+            <input id="m-bud-idr" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Estimasi CNY</label>
+            <input id="m-bud-cny" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+      `, () => {
+        const item = document.getElementById('m-bud-item').value.trim();
+        if (!item) return;
+        state.budget.push({
+          id: Date.now(), cat: document.getElementById('m-bud-cat').value, item,
+          idr: Number(document.getElementById('m-bud-idr').value) || 0,
+          cny: Number(document.getElementById('m-bud-cny').value) || 0,
+          realisasi: 0, status: 'Belum DP', custom: true
+        });
+        saveState(); renderAll(); showToast('Item budget ditambahkan!');
+      });
+    }
+    function openEditBudgetModal(id) {
+      const b = state.budget.find(x => x.id === id);
+      if (!b) return;
+      const cats = Object.keys(CAT_ZH);
+      openEditModal('Edit Item Budget', `
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kategori</label>
+          <select id="m-bud-cat" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">${cats.map(c => `<option value="${c}" ${c === b.cat ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Nama Item</label>
+          <input id="m-bud-item" type="text" value="${b.item}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">Estimasi IDR</label>
+            <input id="m-bud-idr" type="number" min="0" value="${b.idr}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Estimasi CNY</label>
+            <input id="m-bud-cny" type="number" min="0" value="${b.cny}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+      `, () => {
+        b.cat = document.getElementById('m-bud-cat').value;
+        b.item = document.getElementById('m-bud-item').value.trim() || b.item;
+        b.idr = Number(document.getElementById('m-bud-idr').value) || 0;
+        b.cny = Number(document.getElementById('m-bud-cny').value) || 0;
+        b.custom = true;
+        saveState(); renderAll(); showToast('Item budget diperbarui!');
+      });
+    }
+    function deleteBudget(id) {
+      state.budget = state.budget.filter(b => b.id !== id);
+      saveState(); renderAll(); showToast('Item budget dihapus');
+    }
+
+    // Seserahan CRUD
+    function openAddSeserahanModal() {
+      const cats = Object.keys(SESERAHAN_CAT_ZH);
+      openEditModal('Tambah Item Seserahan', `
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kategori</label>
+          <select id="m-ses-cat" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">${cats.map(c => `<option value="${c}">${c}</option>`).join('')}</select></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Nama Barang</label>
+          <input id="m-ses-name" type="text" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" placeholder="Contoh: Jam Tangan" /></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Dibawa ke China?</label>
+          <select id="m-ses-china" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">
+            <option value="Tidak">Tidak (Di Indonesia)</option>
+            <option value="Ya">Ya (Dibawa ke China)</option>
+          </select></div>
+      `, () => {
+        const name = document.getElementById('m-ses-name').value.trim();
+        if (!name) return;
+        state.seserahan.push({
+          id: Date.now(), cat: document.getElementById('m-ses-cat').value, name,
+          china: document.getElementById('m-ses-china').value, bought: false, custom: true
+        });
+        saveState(); renderAll(); showToast('Item seserahan ditambahkan!');
+      });
+    }
+    function openEditSeserahanModal(id) {
+      const s = state.seserahan.find(x => x.id === id);
+      if (!s) return;
+      const cats = Object.keys(SESERAHAN_CAT_ZH);
+      openEditModal('Edit Item Seserahan', `
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kategori</label>
+          <select id="m-ses-cat" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">${cats.map(c => `<option value="${c}" ${c === s.cat ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Nama Barang</label>
+          <input id="m-ses-name" type="text" value="${s.name}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Dibawa ke China?</label>
+          <select id="m-ses-china" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs">
+            <option value="Tidak" ${s.china === 'Tidak' ? 'selected' : ''}>Tidak (Di Indonesia)</option>
+            <option value="Ya" ${s.china === 'Ya' ? 'selected' : ''}>Ya (Dibawa ke China)</option>
+          </select></div>
+      `, () => {
+        s.cat = document.getElementById('m-ses-cat').value;
+        s.name = document.getElementById('m-ses-name').value.trim() || s.name;
+        s.china = document.getElementById('m-ses-china').value;
+        s.custom = true;
+        saveState(); renderAll(); showToast('Item seserahan diperbarui!');
+      });
+    }
+    function deleteSeserahan(id) {
+      state.seserahan = state.seserahan.filter(s => s.id !== id);
+      saveState(); renderAll(); showToast('Item seserahan dihapus');
+    }
+
+    // Timeline CRUD
+    function openAddTimelineModal() {
+      openEditModal('Tambah Milestone Timeline', `
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">Fase Waktu</label>
+            <input id="m-tl-phase" type="text" value="H-3 Bulan" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Lokasi</label>
+            <input id="m-tl-loc" type="text" value="Indonesia" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kegiatan / Milestone</label>
+          <input id="m-tl-title" type="text" placeholder="Contoh: Fitting baju pengantin" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">PIC</label>
+            <select id="m-tl-pic" class="mt-1 w-full rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs">${getPicOptionsHtml('Berdua')}</select></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Tanggal Target</label>
+            <input id="m-tl-date" type="text" placeholder="Contoh: 1 Okt 2027" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Keterangan</label>
+          <input id="m-tl-desc" type="text" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+      `, () => {
+        const title = document.getElementById('m-tl-title').value.trim();
+        if (!title) return;
+        state.timeline.push({
+          id: Date.now(),
+          phase: document.getElementById('m-tl-phase').value.trim() || '-',
+          loc: document.getElementById('m-tl-loc').value.trim() || '-',
+          title,
+          pic: document.getElementById('m-tl-pic').value.trim() || 'Berdua',
+          date: document.getElementById('m-tl-date').value.trim() || '-',
+          desc: document.getElementById('m-tl-desc').value.trim(),
+          done: false,
+          custom: true
+        });
+        saveState(); renderAll(); showToast('Milestone ditambahkan!');
+      });
+    }
+    function openEditTimelineModal(id) {
+      const item = state.timeline.find(t => t.id === id);
+      if (!item) return;
+      openEditModal('Edit Milestone Timeline', `
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">Fase Waktu</label>
+            <input id="m-tl-phase" type="text" value="${item.phase}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Lokasi</label>
+            <input id="m-tl-loc" type="text" value="${item.loc}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Kegiatan / Milestone</label>
+          <input id="m-tl-title" type="text" value="${item.title}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="text-xs font-semibold text-[#6B5558]">PIC</label>
+            <select id="m-tl-pic" class="mt-1 w-full rounded-xl border border-rosegold-200 bg-white px-3 py-2 text-xs">${getPicOptionsHtml(item.pic)}</select></div>
+          <div><label class="text-xs font-semibold text-[#6B5558]">Tanggal Target</label>
+            <input id="m-tl-date" type="text" value="${item.date}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+        </div>
+        <div><label class="text-xs font-semibold text-[#6B5558]">Keterangan</label>
+          <input id="m-tl-desc" type="text" value="${item.desc}" class="mt-1 w-full rounded-xl border border-rosegold-200 px-3 py-2 text-xs" /></div>
+      `, () => {
+        item.phase = document.getElementById('m-tl-phase').value.trim() || item.phase;
+        item.loc = document.getElementById('m-tl-loc').value.trim() || item.loc;
+        item.title = document.getElementById('m-tl-title').value.trim() || item.title;
+        item.pic = document.getElementById('m-tl-pic').value.trim() || item.pic;
+        item.date = document.getElementById('m-tl-date').value.trim() || item.date;
+        item.desc = document.getElementById('m-tl-desc').value.trim();
+        item.custom = true;
+        saveState(); renderAll(); showToast('Milestone diperbarui!');
+      });
+    }
+    function deleteTimeline(id) {
+      state.timeline = state.timeline.filter(t => t.id !== id);
+      saveState(); renderAll(); showToast('Milestone dihapus');
+    }
+
+    function copyTranslation() {
+      const text = document.getElementById('translate-output').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Terjemahan disalin!');
+    }
+
+    // ==================== INIT & EVENTS ====================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-cream-100', 'text-[#6B5558]');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('bg-cream-100', 'text-[#6B5558]');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('panel-' + target).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('global-rate-input').value = state.rate;
+    document.getElementById('global-rate-input').addEventListener('change', e => {
+      state.rate = Math.max(100, Number(e.target.value) || 2700);
+      saveState(); renderAll();
+    });
+    ['filter-doc-cat', 'filter-doc-status'].forEach(id => document.getElementById(id)?.addEventListener('change', renderDocs));
+    document.getElementById('filter-budget-cat')?.addEventListener('change', renderBudget);
+    ['filter-seserahan-cat', 'filter-seserahan-china'].forEach(id => document.getElementById(id)?.addEventListener('change', renderSeserahan));
+
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
