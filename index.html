@@ -3,33 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vita & Chen — Intimate Wedding Prep (ID & CN)</title>
-  <!-- Google Fonts -->
+  <title>Vita & Chen — Intimate Wedding Prep</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
           },
           colors: {
-            blush: { 50: '#FFF5F7', 100: '#FFE8EE', 200: '#FFD1DE', 300: '#FFB3C6', 400: '#FF8FAB', 500: '#E56B8B', 600: '#C84E6F' },
-            cream: { 50: '#FFFCF9', 100: '#FDF7F0', 200: '#F7ECE1' },
-            rosegold: { 100: '#F6E8E4', 200: '#EAD1C9', 400: '#C49A8E', 500: '#A67A6E' },
-            sage: { 50: '#F3F8F5', 100: '#E1EFE6', 200: '#C2DEC9', 500: '#5D8A6B' },
-            pastelblue: { 50: '#F2F7FC', 100: '#E2EEF9', 500: '#5B8FB9', 600: '#417097' },
+            cream: { 50: '#FFFCF9', 100: '#FFF5F0', 200: '#F7ECE1' },
+            blush: { 50: '#FFF5F7', 100: '#FFE8EE', 200: '#FAD1DC', 300: '#F2B0C2', 400: '#EA8BA5', 500: '#E56B8B', 600: '#CC5072' },
+            rosegold: { 100: '#F5E6E1', 200: '#EAD1C9', 400: '#C49A8E', 500: '#A67B6E' },
+            pastelblue: { 50: '#F2F7FC', 100: '#E1EEF9', 500: '#5B8FB9', 600: '#41719A' },
+            sage: { 50: '#F2F7F4', 100: '#E2EFE7', 200: '#C5DFD0', 500: '#4E8768' },
           },
           boxShadow: {
-            soft: '0 8px 30px rgba(196, 154, 142, 0.14)',
-            card: '0 4px 20px rgba(229, 107, 139, 0.08)',
+            soft: '0 6px 20px rgba(229, 107, 139, 0.2)',
           }
         }
       }
@@ -468,7 +464,7 @@
           <i data-lucide="x" class="h-5 w-5"></i>
         </button>
       </div>
-      <p class="mt-1 text-xs text-[#7D666A]">Ketik Bahasa Indonesia untuk diterjemahkan ke Mandarin (中文), atau sebaliknya.</p>
+      <p class="mt-1 text-xs text-[#7D666A]">Ketik Bahasa Indonesia untuk diterjemahkan ke Mandarin (中文), atau sebaliknya. Berjalan langsung di GitHub Pages!</p>
       <textarea id="translate-input" rows="3" placeholder="Contoh: Kami ingin mengurus buku nikah di KUA..."
         class="mt-4 w-full rounded-2xl border border-rosegold-200 bg-cream-50 p-3 text-sm focus:border-blush-400 focus:outline-none"></textarea>
       <div class="mt-3 flex flex-wrap gap-2">
@@ -623,33 +619,33 @@
 
     // ==================== DEFAULT DATA ====================
     const DEFAULT_DOCS = [
-      { id: 1, cat: 'A. Konsultasi & Pra-Nikah', name: 'Tanya KUA & Disdukcapil: Syarat SKMI, alur lapor perkawinan LN', pic: 'WNI', est: '1 hari', status: 'Belum Mulai', note: 'Cek sebelum/sesudah daftar di China' },
-      { id: 2, cat: 'A. Konsultasi & Pra-Nikah', name: 'Cek aturan lapor nikah ke SDM kantor (jika lulus ASN/PNS)', pic: 'WNI', est: '1 hari', status: 'Belum Mulai', note: 'Sesuaikan regulasi instansi' },
+      { id: 1, cat: 'A. Konsultasi & Pra-Nikah', name: 'Tanya KUA & Disdukcapil: Syarat SKMI, alur lapor perkawinan LN', pic: 'Vita', est: '1 hari', status: 'Belum Mulai', note: 'Cek sebelum/sesudah daftar di China' },
+      { id: 2, cat: 'A. Konsultasi & Pra-Nikah', name: 'Cek aturan lapor nikah ke SDM kantor (jika lulus ASN/PNS)', pic: 'Vita', est: '1 hari', status: 'Belum Mulai', note: 'Sesuaikan regulasi instansi' },
       { id: 3, cat: 'A. Konsultasi & Pra-Nikah', name: 'Proses masuk Islam di KUA lokal & ambil SKMI', pic: 'Chen', est: '1–2 hari', status: 'Belum Mulai', note: 'Bawa saksi & dokumen identitas' },
       { id: 4, cat: 'A. Konsultasi & Pra-Nikah', name: 'Pembuatan Akta Pisah Harta di Notaris sebelum menikah', pic: 'Berdua', est: '3–7 hari', status: 'Belum Mulai', note: 'Agar WNI tetap bebas beli tanah/rumah SHM' },
-      { id: 5, cat: 'B. Dokumen WNI', name: 'Paspor Indonesia (masa berlaku > 6 bulan)', pic: 'WNI', est: '7 hari', status: 'Selesai', note: 'Pastikan halaman masih cukup' },
-      { id: 6, cat: 'B. Dokumen WNI', name: 'Visa S2 China', pic: 'WNI', est: '5–10 hari', status: 'Belum Mulai', note: 'Apply via visaforchina.cn & CVAC' },
-      { id: 7, cat: 'B. Dokumen WNI', name: 'SKBM (Surat Keterangan Belum Menikah) dari KUA', pic: 'WNI', est: '1–3 hari', status: 'Belum Mulai', note: 'Awal alur SKBM' },
-      { id: 8, cat: 'B. Dokumen WNI', name: 'Legalisasi SKBM melalui Kemenag', pic: 'WNI', est: '2–5 hari', status: 'Belum Mulai', note: 'Lanjutan alur SKBM' },
-      { id: 9, cat: 'B. Dokumen WNI', name: 'Terjemahan Tersumpah SKBM ke Bahasa Mandarin', pic: 'WNI', est: '2–4 hari', status: 'Belum Mulai', note: 'Gunakan penerjemah tersumpah' },
-      { id: 10, cat: 'B. Dokumen WNI', name: 'Apostille SKBM di Kemenkumham', pic: 'WNI', est: '3–5 hari', status: 'Belum Mulai', note: 'Cek pelaporan KBRI Beijing bila diminta' },
-      { id: 11, cat: 'B. Dokumen WNI', name: 'Formulir N10', pic: 'WNI', est: '1 hari', status: 'Belum Mulai', note: 'Pendukung dari KUA' },
-      { id: 12, cat: 'B. Dokumen WNI', name: 'Dokumen pendukung (KTP, KK, Akta Kelahiran)', pic: 'WNI', est: '3–5 hari', status: 'Belum Mulai', note: 'Terjemahan/Apostille jika diminta' },
+      { id: 5, cat: 'B. Dokumen WNI', name: 'Paspor Indonesia (masa berlaku > 6 bulan)', pic: 'Vita', est: '7 hari', status: 'Selesai', note: 'Pastikan halaman masih cukup' },
+      { id: 6, cat: 'B. Dokumen WNI', name: 'Visa S2 China', pic: 'Vita', est: '5–10 hari', status: 'Belum Mulai', note: 'Apply via visaforchina.cn & CVAC' },
+      { id: 7, cat: 'B. Dokumen WNI', name: 'SKBM (Surat Keterangan Belum Menikah) dari KUA', pic: 'Vita', est: '1–3 hari', status: 'Belum Mulai', note: 'Awal alur SKBM' },
+      { id: 8, cat: 'B. Dokumen WNI', name: 'Legalisasi SKBM melalui Kemenag', pic: 'Vita', est: '2–5 hari', status: 'Belum Mulai', note: 'Lanjutan alur SKBM' },
+      { id: 9, cat: 'B. Dokumen WNI', name: 'Terjemahan Tersumpah SKBM ke Bahasa Mandarin', pic: 'Vita', est: '2–4 hari', status: 'Belum Mulai', note: 'Gunakan penerjemah tersumpah' },
+      { id: 10, cat: 'B. Dokumen WNI', name: 'Apostille SKBM di Kemenkumham', pic: 'Vita', est: '3–5 hari', status: 'Belum Mulai', note: 'Cek pelaporan KBRI Beijing bila diminta' },
+      { id: 11, cat: 'B. Dokumen WNI', name: 'Formulir N10', pic: 'Vita', est: '1 hari', status: 'Belum Mulai', note: 'Pendukung dari KUA' },
+      { id: 12, cat: 'B. Dokumen WNI', name: 'Dokumen pendukung (KTP, KK, Akta Kelahiran)', pic: 'Vita', est: '3–5 hari', status: 'Belum Mulai', note: 'Terjemahan/Apostille jika diminta' },
       { id: 13, cat: 'C. Dokumen WNA', name: 'Paspor China & KTP China (Chinese ID Card)', pic: 'Chen', est: 'Tersedia', status: 'Selesai', note: 'Pastikan masa berlaku aman' },
       { id: 14, cat: 'C. Dokumen WNA', name: 'Surat keterangan belum menikah / status lajang (China)', pic: 'Chen', est: '3–7 hari', status: 'Belum Mulai', note: 'Siapkan terjemahan jika diminta' },
       { id: 15, cat: 'C. Dokumen WNA', name: 'SKCK / dokumen catatan kriminal (opsional)', pic: 'Chen', est: '3–7 hari', status: 'Belum Mulai', note: 'Sesuai permintaan instansi' },
       { id: 16, cat: 'D. Visa S2 China', name: 'Invitation Letter dari Chen (Mandarin/Inggris)', pic: 'Chen', est: '1–2 hari', status: 'Belum Mulai', note: 'Status tunangan, maks 30 hari, scan PDF' },
-      { id: 17, cat: 'D. Visa S2 China', name: 'Fc Paspor/KTP/KK, Rekening Koran 3 bln, Pas foto 33x48 mm', pic: 'WNI', est: '3–5 hari', status: 'Belum Mulai', note: 'Rekening koran cetak & stempel bank' },
+      { id: 17, cat: 'D. Visa S2 China', name: 'Fc Paspor/KTP/KK, Rekening Koran 3 bln, Pas foto 33x48 mm', pic: 'Vita', est: '3–5 hari', status: 'Belum Mulai', note: 'Rekening koran cetak & stempel bank' },
       { id: 18, cat: 'D. Visa S2 China', name: 'Surat pernyataan WNI, Cerita awal pertemuan, Foto bersama', pic: 'Berdua', est: '2–3 hari', status: 'Belum Mulai', note: 'Lampiran pendukung hubungan' },
       { id: 19, cat: 'D. Visa S2 China', name: 'Dokumen Chen: Fc Paspor/ID, Kontrak Kerja, Rekening Koran', pic: 'Chen', est: '3–5 hari', status: 'Belum Mulai', note: 'Plus bukti jaminan sosial' },
-      { id: 20, cat: 'D. Visa S2 China', name: 'Pengajuan online visaforchina.cn -> CVAC -> Biometrik', pic: 'WNI', est: '5–10 hari', status: 'Belum Mulai', note: 'Pembayaran visa offline di CVAC' },
+      { id: 20, cat: 'D. Visa S2 China', name: 'Pengajuan online visaforchina.cn -> CVAC -> Biometrik', pic: 'Vita', est: '5–10 hari', status: 'Belum Mulai', note: 'Pembayaran visa offline di CVAC' },
       { id: 21, cat: 'E. Nikah Negara China', name: 'Daftar online di Marriage Registration Office (民政局)', pic: 'Berdua', est: '1 hari', status: 'Belum Mulai', note: 'Booking jadwal janji temu' },
       { id: 22, cat: 'E. Nikah Negara China', name: 'Datang ke Marriage Registration Office & verifikasi', pic: 'Berdua', est: '1 hari', status: 'Belum Mulai', note: 'Bawa seluruh dokumen asli' },
       { id: 23, cat: 'E. Nikah Negara China', name: 'Terima Buku Nikah China (结婚证)', pic: 'Berdua', est: 'Hari H', status: 'Belum Mulai', note: 'Foto ukuran standar China' },
       { id: 24, cat: 'F. Pasca-Nikah & KITAS', name: 'Lapor diri ke kantor polisi setempat (PSB)', pic: 'Berdua', est: '1 hari', status: 'Belum Mulai', note: 'Wajib setelah kedatangan/nikah' },
       { id: 25, cat: 'F. Pasca-Nikah & KITAS', name: 'Apostille buku nikah China & terjemahan ID', pic: 'Berdua', est: '5–10 hari', status: 'Belum Mulai', note: 'Di notaris/instansi China' },
       { id: 26, cat: 'F. Pasca-Nikah & KITAS', name: 'Lapor pernikahan ke KBRI/KJRI di China', pic: 'Berdua', est: '3–7 hari', status: 'Belum Mulai', note: 'Wajib untuk lapor Dukcapil RI' },
-      { id: 27, cat: 'F. Pasca-Nikah & KITAS', name: 'Lapor Disdukcapil RI & update status kawin di KK & KTP', pic: 'WNI', est: '3–7 hari', status: 'Belum Mulai', note: 'Maks 30 hari setelah kembali ke ID' },
+      { id: 27, cat: 'F. Pasca-Nikah & KITAS', name: 'Lapor Disdukcapil RI & update status kawin di KK & KTP', pic: 'Vita', est: '3–7 hari', status: 'Belum Mulai', note: 'Maks 30 hari setelah kembali ke ID' },
       { id: 28, cat: 'F. Pasca-Nikah & KITAS', name: 'Urus E-Visa E31A online -> Biometrik & KITAS', pic: 'Berdua', est: '10–21 hari', status: 'Belum Mulai', note: 'Setelah KK & KTP berstatus Kawin' },
     ];
 
@@ -663,16 +659,16 @@
 
     const DEFAULT_TIMELINE = [
       { id: 1, phase: 'H-12 Bulan', loc: 'Indonesia', title: 'Tentukan tanggal & konsep intimate wedding (60 tamu)', pic: 'Berdua', date: '15 Jan 2027', desc: 'Salatiga / Semarang', done: false },
-      { id: 2, phase: 'H-11 Bulan', loc: 'Indonesia', title: 'Tanya KUA & Disdukcapil (SKMI, alur lapor LN)', pic: 'Bride', date: '15 Feb 2027', desc: 'Cek aturan SDM bila lulus ASN', done: false },
-      { id: 3, phase: 'H-9 Bulan', loc: 'Indonesia', title: 'Booking venue resto/villa, katering, dekor & foto', pic: 'Bride', date: '15 Apr 2027', desc: 'DP vendor utama', done: false },
-      { id: 4, phase: 'H-6 Bulan', loc: 'Indonesia', title: 'Booking penerjemah acara bilingual (ID–ZH) & MUA', pic: 'Bride', date: '15 Jul 2027', desc: 'Persiapan hari-H', done: false },
+      { id: 2, phase: 'H-11 Bulan', loc: 'Indonesia', title: 'Tanya KUA & Disdukcapil (SKMI, alur lapor LN)', pic: 'Vita', date: '15 Feb 2027', desc: 'Cek aturan SDM bila lulus ASN', done: false },
+      { id: 3, phase: 'H-9 Bulan', loc: 'Indonesia', title: 'Booking venue resto/villa, katering, dekor & foto', pic: 'Vita', date: '15 Apr 2027', desc: 'DP vendor utama', done: false },
+      { id: 4, phase: 'H-6 Bulan', loc: 'Indonesia', title: 'Booking penerjemah acara bilingual (ID–ZH) & MUA', pic: 'Vita', date: '15 Jul 2027', desc: 'Persiapan hari-H', done: false },
       { id: 5, phase: 'H-3 Bulan', loc: 'Indonesia', title: 'Chen masuk Islam (SKMI) & beli tiket promo CN–ID', pic: 'Berdua', date: '1 Okt 2027', desc: 'Tiket PP 3 orang keluarga Chen', done: false },
       { id: 6, phase: 'H-2 Bulan', loc: 'Indonesia', title: 'Buat Akta Pisah Harta di notaris sebelum menikah', pic: 'Berdua', date: '15 Nov 2027', desc: 'Untuk kebebasan SHM WNI', done: false },
-      { id: 7, phase: 'H-2 Bulan', loc: 'ID & CN', title: 'Urus SKBM -> Kemenag -> Terjemahan -> Apostille', pic: 'Bride', date: '22 Nov 2027', desc: 'Plus dokumen lajang Chen', done: false },
-      { id: 8, phase: 'H-1 Bulan', loc: 'Indonesia', title: 'Ajukan Visa S2 China online & biometrik di CVAC', pic: 'Bride', date: '10 Des 2027', desc: 'Bawa Invitation Letter Chen', done: false },
+      { id: 7, phase: 'H-2 Bulan', loc: 'ID & CN', title: 'Urus SKBM -> Kemenag -> Terjemahan -> Apostille', pic: 'Vita', date: '22 Nov 2027', desc: 'Plus dokumen lajang Chen', done: false },
+      { id: 8, phase: 'H-1 Bulan', loc: 'Indonesia', title: 'Ajukan Visa S2 China online & biometrik di CVAC', pic: 'Vita', date: '10 Des 2027', desc: 'Bawa Invitation Letter Chen', done: false },
       { id: 9, phase: 'Hari-H (China)', loc: 'China', title: 'Daftar nikah negara di Marriage Registration Office (民政局)', pic: 'Berdua', date: '15 Jan 2028', desc: 'Terima Buku Nikah China (结婚证)', done: false },
       { id: 10, phase: 'Pasca-Nikah', loc: 'China', title: 'Lapor polisi (PSB), Apostille buku nikah & lapor KBRI', pic: 'Berdua', date: '1 Feb 2028', desc: 'Syarat lapor Dukcapil RI', done: false },
-      { id: 11, phase: 'Pasca-Nikah', loc: 'Indonesia', title: 'Lapor Disdukcapil, update KK & KTP status Kawin', pic: 'Bride', date: '20 Feb 2028', desc: 'Maks 30 hari setelah kembali', done: false },
+      { id: 11, phase: 'Pasca-Nikah', loc: 'Indonesia', title: 'Lapor Disdukcapil, update KK & KTP status Kawin', pic: 'Vita', date: '20 Feb 2028', desc: 'Maks 30 hari setelah kembali', done: false },
       { id: 12, phase: 'Pasca-Nikah', loc: 'Indonesia', title: 'Ajukan E-Visa E31A & rekam biometrik untuk KITAS', pic: 'Berdua', date: '15 Mar 2028', desc: 'Izin tinggal pasangan WNA', done: false },
     ];
 
@@ -852,7 +848,36 @@
       'Angsul-angsul A': '回礼 A (男方)',
       'Angsul-angsul B': '回礼 B (礼盒包装)',
     };
-    const DOC_ZH_MAP = {};
+    const DOC_ZH_MAP = {
+      1: { name: '咨询 KUA 与户籍局：SKMI 要求及海外结婚登记流程', note: '在中国登记前/后确认' },
+      2: { name: '向单位人事确认婚报规定（若通过 ASN/公务员考试）', note: '按机构规定执行' },
+      3: { name: '在当地 KUA 办理入伊斯兰教手续并领取 SKMI', note: '携带见证人及身份证件' },
+      4: { name: '婚前在公证处办理婚前财产公证 (Akta Pisah Harta)', note: '确保印尼方仍可自由购买 SHM 房产土地' },
+      5: { name: '印尼护照（有效期 > 6个月）', note: '确保空白页充足' },
+      6: { name: '中国 S2 签证', note: '通过 visaforchina.cn 与签证中心申请' },
+      7: { name: 'KUA 开具的单身证明 (SKBM)', note: 'SKBM 办理第一步' },
+      8: { name: '印尼宗教部 (Kemenag) 认证 SKBM', note: 'SKBM 办理第二步' },
+      9: { name: 'SKBM 宣誓翻译成中文', note: '使用宣誓翻译员' },
+      10: { name: '印尼司法部 (Kemenkumham) 海牙认证 SKBM', note: '如要求，确认是否需报备印尼驻华使馆' },
+      11: { name: 'N10 表格', note: 'KUA 辅助表格' },
+      12: { name: '辅助文件（身份证、户口本、出生证明）', note: '按要求翻译/海牙认证' },
+      13: { name: '中国护照与中国身份证', note: '确保有效期充足' },
+      14: { name: '中国单身证明 / 未婚证明', note: '如要求请准备翻译件' },
+      15: { name: '无犯罪记录证明（可选）', note: '视机构要求准备' },
+      16: { name: 'Chen 出具的邀请函（中/英文）', note: '未婚妻/夫身份，最长30天，PDF扫描件' },
+      17: { name: '护照/身份证/户口本复印件、3个月银行流水、33x48mm白底照', note: '银行流水需打印并盖章' },
+      18: { name: '印尼方声明书、相识经过、两人合照', note: '关系证明附件' },
+      19: { name: 'Chen 文件：护照/身份证复印件、劳动合同、银行流水', note: '另附社保证明' },
+      20: { name: '在线申请 visaforchina.cn -> 签证中心 -> 录指纹', note: '在签证中心线下缴费' },
+      21: { name: '中国民政局在线预约登记', note: '预约登记日期' },
+      22: { name: '前往民政局核验文件并登记', note: '携带全部原件' },
+      23: { name: '领取中国结婚证 (结婚证)', note: '中国标准尺寸结婚照' },
+      24: { name: '前往当地派出所办理临时住宿登记 (PSB)', note: '抵达/结婚后必须办理' },
+      25: { name: '中国结婚证海牙认证及印尼语翻译', note: '在中国公证处/外事办办理' },
+      26: { name: '向印尼驻华使领馆报备婚姻', note: '印尼户籍局登记必备' },
+      27: { name: '向印尼户籍局报备并更新户口本与身份证婚姻状态', note: '回印尼后30天内办理' },
+      28: { name: '在线申请 E-Visa E31A -> 录指纹并领取 KITAS', note: '在户口本与身份证更新为已婚后办理' },
+    };
     const APOSTILLE_ZH = {
       1: 'KUA 单身证明 (SKBM)',
       2: '印尼公民出生证明 (Akta Kelahiran)',
@@ -860,8 +885,40 @@
       4: '单身证明 (Chen)',
       5: '中国结婚证 (结婚证)',
     };
-    const TIMELINE_ZH_MAP = {};
-    const BUDGET_ITEM_ZH = {};
+    const TIMELINE_ZH_MAP = {
+      1: { phase: 'H-12个月', loc: '印尼', title: '确定日期与小型婚礼概念（60位宾客）', desc: 'Salatiga / 三宝垄' },
+      2: { phase: 'H-11个月', loc: '印尼', title: '咨询 KUA 与户籍局（SKMI、海外报备流程）', desc: '若通过 ASN 检查人事规定' },
+      3: { phase: 'H-9个月', loc: '印尼', title: '预订餐厅/别墅场地、餐饮、布置与摄影', desc: '支付主要商家定金' },
+      4: { phase: 'H-6个月', loc: '印尼', title: '预订双语翻译 (ID–ZH) 与新娘化妆师', desc: '婚礼当天筹备' },
+      5: { phase: 'H-3个月', loc: '印尼', title: 'Chen 入伊斯兰教 (SKMI) 并购买特价机票', desc: 'Chen 家人3人往返机票' },
+      6: { phase: 'H-2个月', loc: '印尼', title: '婚前在公证处办理婚前财产公证', desc: '确保印尼方 SHM 购房自由' },
+      7: { phase: 'H-2个月', loc: '印尼与中国', title: '办理 SKBM -> 宗教部 -> 翻译 -> 海牙认证', desc: '含 Chen 的单身证明' },
+      8: { phase: 'H-1个月', loc: '印尼', title: '在线申请中国 S2 签证并在签证中心录指纹', desc: '携带 Chen 的邀请函' },
+      9: { phase: '领证日 (中国)', loc: '中国', title: '在民政局登记领证', desc: '领取中国结婚证 (结婚证)' },
+      10: { phase: '婚后', loc: '中国', title: '派出所登记 (PSB)、结婚证海牙认证并报备印尼使馆', desc: '印尼户籍局登记必备' },
+      11: { phase: '婚后', loc: '印尼', title: '向户籍局报备并更新户口本与身份证为已婚', desc: '回国后30天内办理' },
+      12: { phase: '婚后', loc: '印尼', title: '申请 E-Visa E31A 并录指纹办理 KITAS', desc: '外籍配偶居留许可' },
+    };
+    const BUDGET_ITEM_ZH = {
+      1: '婚前财产公证费 (公证处)',
+      2: '认证、海牙认证与宣誓翻译费',
+      3: '中国 S2 签证费 (签证中心)',
+      4: '印尼方1人往返机票 (印尼–中国)',
+      5: 'Chen 家人3人往返机票 (中国–印尼)',
+      6: '中国住宿与结婚登记费',
+      7: '结婚证海牙认证、翻译与使馆报备',
+      8: '场地费 (Salatiga–三宝垄高性价比餐厅/别墅)',
+      9: '小型婚礼餐饮 (60人)',
+      10: '极简仪式布置 / 背景墙',
+      11: '摄影与摄像 (精华视频)',
+      12: '新娘化妆与发型 (MUA)',
+      13: '结婚对戒',
+      14: '伴手礼 (60人)',
+      15: '电子请柬',
+      16: '婚礼双语翻译 (ID–ZH)',
+      17: '礼服、聘礼与回礼总计',
+      18: 'E-Visa E31A 与 KITAS 费用',
+    };
     const MONTH_ZH = {
       'Januari 2027': '2027年1月', 'Februari 2027': '2027年2月', 'Maret 2027': '2027年3月',
       'April 2027': '2027年4月', 'Mei 2027': '2027年5月', 'Juni 2027': '2027年6月',
@@ -869,9 +926,72 @@
       'Oktober 2027': '2027年10月', 'November 2027': '2027年11月', 'Desember 2027': '2027年12月',
       'Januari 2028': '2028年1月',
     };
-    const SESERAHAN_NAME_ZH = {};
-    const PACKING_ZH = {};
-    const VENDOR_CAT_ZH = {};
+    const SESERAHAN_NAME_ZH = {
+      1: '租赁 Kebaya / 婚礼礼服 + 头纱',
+      2: '婚鞋 + 头巾内搭',
+      3: '租赁西装 / 礼服 + 衬衫与长裤',
+      4: '皮鞋 + 领带 / 领结',
+      5: '纯白有领衬衫 (拍中国结婚证照片)',
+      6: '女方父母服装 / 布料',
+      7: '男方家人服装 / 布料 (3位中国亲友)',
+      8: '兄弟姐妹与见证人统一布料',
+      9: '礼拜服 (Mukena)',
+      10: '礼拜毯 (Sajadah)',
+      11: '古兰经 / 念珠',
+      12: '（如有其他补充）',
+      13: '洁面乳 (肌研/不含神经酰胺)',
+      14: '爽肤水 / 保湿精华',
+      15: '精华液 (Serum)',
+      16: '面霜 (Moisturizer)',
+      17: '防晒霜 (Sunscreen)',
+      18: '沐浴露 / 磨砂膏 / 身体乳',
+      19: '（其他护肤补充）',
+      20: '气垫 / 粉底液 / BB霜',
+      21: '粉饼 / 散粉',
+      22: '口红 / 唇釉',
+      23: '腮红 / 眼影 / 眉笔 / 睫毛膏',
+      24: '（其他彩妆补充）',
+      25: '茉莉花茶香水',
+      26: '茶香润肤霜 / 香氛喷雾',
+      27: '（其他香水补充）',
+      28: '日常包 / 晚宴包',
+      29: '钱包 / 卡包',
+      30: '鞋子 / 凉鞋',
+      31: '（如有其他补充）',
+      32: '衣服 / 连衣裙 / 套装',
+      33: '睡衣',
+      34: '内衣套装',
+      35: '（如有其他补充）',
+      36: '戒指',
+      37: '项链 / 手链 / 耳环',
+      38: '（其他首饰补充）',
+      39: '给 Chen 的衬衫 / 休闲装',
+      40: '钱包 / 皮带',
+      41: '香水',
+      42: '鞋子 / 配饰',
+      43: '（其他回礼补充）',
+      44: '租赁/购买亚克力/藤编礼盒',
+      45: '包装 / 丝带 / 花艺服务',
+      46: '（其他包装补充）',
+    };
+    const PACKING_ZH = {
+      1: { cat: '原件文件夹', item: '印尼护照与中国 S2 签证' },
+      2: { cat: '原件文件夹', item: 'SKBM 原件 + 认证 + 中文翻译 + 海牙认证' },
+      3: { cat: '原件文件夹', item: '婚前财产公证书 (原件/复印件)' },
+      4: { cat: '原件文件夹', item: '33x48mm 白底证件照 (4张)' },
+      5: { cat: '原件文件夹', item: '最近3个月银行流水' },
+      6: { cat: '个人物品', item: '冬季保暖衣物 (1月中国)' },
+      7: { cat: '聘礼 / 礼物', item: '戒指及给 Chen 家人的礼物' },
+    };
+    const VENDOR_CAT_ZH = {
+      'Notaris (Pisah Harta)': '公证处 (婚前财产公证)',
+      'Penerjemah Tersumpah (ID–ZH)': '宣誓翻译 (ID–ZH)',
+      'Venue Resto / Villa Hemat': '场地 (高性价比餐厅/别墅)',
+      'Katering Intimate (60 pax)': '小型婚礼餐饮 (60人)',
+      'Dokumentasi (Foto & Video)': '摄影与摄像',
+      'MUA & Hairdo/Hijabdo Akad': '新娘化妆与造型',
+      'Penerjemah Acara (Bilingual)': '婚礼现场双语翻译',
+    };
 
     function updateCountdowns() {
       const now = new Date();
@@ -1323,10 +1443,6 @@
       const item = state.timeline.find(t => t.id === id);
       if (item) { item.pic = val; saveState(); showToast('PIC timeline diperbarui'); }
     }
-    function toggleTimeline(id) {
-      const item = state.timeline.find(t => t.id === id);
-      if (item) { item.done = !item.done; saveState(); renderTimeline(); lucide.createIcons(); }
-    }
     function updateBudgetRealisasi(id, val) {
       const item = state.budget.find(b => b.id === id);
       if (item) { item.realisasi = Number(val) || 0; saveState(); renderDashboard(); renderBudget(); }
@@ -1635,6 +1751,49 @@
       saveState(); renderAll(); showToast('Milestone dihapus');
     }
 
+    // ==================== AUTO-TRANSLATE (PUBLIC FREE API) ====================
+    function openTranslateModal() {
+      const m = document.getElementById('translate-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeTranslateModal() {
+      const m = document.getElementById('translate-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function setQuickPhrase(text) {
+      document.getElementById('translate-input').value = text;
+    }
+    async function runAutoTranslate() {
+      const input = document.getElementById('translate-input').value.trim();
+      if (!input) { showToast('Ketik teks dulu ya!'); return; }
+      const btn = document.getElementById('btn-do-translate');
+      const outBox = document.getElementById('translate-output-box');
+      const out = document.getElementById('translate-output');
+
+      const hasChinese = /[\u4e00-\u9fff]/.test(input);
+      const langpair = hasChinese ? 'zh-CN|id' : 'id|zh-CN';
+
+      btn.disabled = true;
+      btn.textContent = 'Menerjemahkan...';
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(input)}&langpair=${encodeURIComponent(langpair)}`);
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText;
+        if (!translated) throw new Error('Gagal mendapatkan terjemahan');
+        out.textContent = translated;
+        outBox.classList.remove('hidden');
+      } catch (err) {
+        out.textContent = 'Maaf, gagal menerjemahkan. Cek koneksi internet kamu dan coba lagi.';
+        outBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="sparkles" class="h-4 w-4"></i> Terjemahkan';
+        lucide.createIcons();
+      }
+    }
     function copyTranslation() {
       const text = document.getElementById('translate-output').textContent;
       const ta = document.createElement('textarea');
